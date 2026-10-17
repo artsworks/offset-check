@@ -13,7 +13,7 @@ Following ASIC's Report 837, which revealed over **$55 million** in customer com
 ## Key Features
 
 * **Zero Installation**: Single static HTML/JavaScript file runnable in any web browser on desktop or mobile.
-* **100% Privacy-Preserving**: Runs locally in the browser with no external network calls or data storage.
+* **Private Calculations**: All calculations run locally in your browser. The tool does not send or store any financial data. The site collects anonymous usage metrics through Google Analytics.
 * **Single-Month Focus**: Requires only 5 input values from a monthly bank statement or mobile banking app.
 * **Automated Status Signal**: Instantly categorises offset account health into clear visual badges based on mathematical bounds.
 
@@ -21,9 +21,8 @@ Following ASIC's Report 837, which revealed over **$55 million** in customer com
 
 ## Quick Start
 
-1. Download or save `offset_checker.html`.
-2. Double-click the file to open it in any web browser.
-3. Input your home loan figures for the target month:
+1. Visit https://offset-check.arthurku.com/, or download `index.html` and open it in any web browser.
+2. Input your home loan figures for the target month:
    * **Average Loan Balance**
    * **Average Offset Balance**
    * **Annual Interest Rate (% p.a.)**

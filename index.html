@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
   <!-- Google Analytics Tag -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-TKKZS8E7BN"></script>
@@ -12,7 +12,102 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ASIC-Inspired Mortgage Offset Health Check</title>
+  <title>Mortgage Offset Health Check Australia | Verify Interest</title>
+  <meta name="description" content="Check whether your Australian mortgage offset account is correctly linked by comparing expected interest with the amount your bank charged. Free, private, runs in your browser.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="canonical" href="https://offset-check.arthurku.com/">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mortgage Offset Health Check">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:title" content="Mortgage Offset Health Check Australia | Verify Interest">
+  <meta property="og:description" content="Check whether your Australian mortgage offset account is correctly linked by comparing expected interest with the amount your bank charged. Free, private, runs in your browser.">
+  <meta property="og:url" content="https://offset-check.arthurku.com/">
+  <meta property="og:image" content="https://offset-check.arthurku.com/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mortgage Offset Health Check: audit unlinked or non-functioning home loan offset accounts.">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mortgage Offset Health Check Australia | Verify Interest">
+  <meta name="twitter:description" content="Check whether your Australian mortgage offset account is correctly linked by comparing expected interest with the amount your bank charged. Free, private, runs in your browser.">
+  <meta name="twitter:image" content="https://offset-check.arthurku.com/og-image.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Mortgage Offset Health Check",
+    "url": "https://offset-check.arthurku.com/",
+    "description": "Check whether your Australian mortgage offset account is correctly linked by comparing expected interest with the amount your bank charged. Free, private, runs in your browser.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en-AU",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "AUD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Arthur Ku",
+      "url": "https://arthurku.com"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Arthur Ku",
+      "url": "https://arthurku.com"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I check if my offset account is linked?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open your banking app, select your home loan and look for the linked or connected accounts section. Your offset account should appear there. To confirm that the offset reduces your interest, enter the figures for one statement cycle into this tool and compare the interest charged with the expected interest."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is my mortgage interest higher than expected with an offset account?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your offset account may not be linked to your loan, may never have been opened, or may have been linked late. Interest can also differ when your loan or offset balance changes during the cycle, because banks calculate interest on daily balances. Use average balances for the cycle. If the offset was linked partway through the cycle, set the days it was active under Advanced Calculation Knobs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What should I do if my offset account failed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Send your bank a secure message. Ask it to confirm the linking status, recalculate your interest and refund any overcharge. When the tool shows an alert, it creates a message that you can copy. If the bank does not resolve your complaint within 30 days, lodge a free complaint with the Australian Financial Complaints Authority (AFCA)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my financial data sent anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. All calculations run in your browser, and the tool does not send or store the figures you enter. The site uses Google Analytics to collect anonymous usage metrics."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #0f172a;
@@ -101,16 +196,29 @@
     }
 
     .disclosure-paragraph { font-size: 0.78rem; color: var(--muted); line-height: 1.4; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 16px; }
+    main { display: flex; flex-direction: column; gap: 16px; }
+    .intro { font-size: 0.88rem; color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
+    .content h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+    .content h3 { font-size: 0.92rem; font-weight: 700; margin: 14px 0 6px; }
+    .content p, .content li { font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
+    .content p { margin-bottom: 10px; }
+    .content ul, .content ol { padding-left: 20px; margin-bottom: 10px; }
+    .content li { margin-bottom: 6px; }
+    .content strong { color: var(--text); }
+    .content a, .site-footer a { color: var(--accent); text-decoration: underline; }
+    .site-footer { font-size: 0.78rem; color: var(--muted); text-align: center; line-height: 1.5; padding-bottom: 8px; }
   </style>
 </head>
 <body>
 
 <div class="container">
-  <div class="card">
-    <h1>ASIC-Inspired Offset Health Check</h1>
+<main>
+  <section class="card" aria-labelledby="page-title">
+    <h1 id="page-title">ASIC-Inspired Offset Health Check</h1>
     <div class="subtitle">
-      Inspired by <a href="https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-173mr-hidden-mortgage-offset-failures-costing-australians-millions-in-lost-interest-savings/" target="_blank">ASIC 26-173MR</a> and <a href="https://www.asic.gov.au/regulatory-resources/find-a-document/reports/rep-837-offsets-out-of-mind-banks-fall-short-on-mortgage-offset-account-promises/" target="_blank">Report 837</a>.
+      Inspired by <a href="https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-173mr-hidden-mortgage-offset-failures-costing-australians-millions-in-lost-interest-savings/" target="_blank" rel="noopener noreferrer">ASIC 26-173MR</a> and <a href="https://www.asic.gov.au/regulatory-resources/find-a-document/reports/rep-837-offsets-out-of-mind-banks-fall-short-on-mortgage-offset-account-promises/" target="_blank" rel="noopener noreferrer">Report 837</a>.
     </div>
+    <p class="intro">A mortgage offset account is a transaction account linked to your home loan. The bank subtracts its balance from your loan balance before it calculates interest. ASIC media release 26-173MR and Report 837 found that some banks did not open or link offset accounts as promised, so customers paid interest on the full loan balance. This free tool compares the interest your bank charged with the interest you should pay with your offset applied. All calculations run in your browser.</p>
 
     <!-- ASIC Checklist -->
     <div class="checklist-box">
@@ -259,14 +367,77 @@
       <button type="button" class="btn-copy" onclick="copyTemplate()">Copy Message to Clipboard</button>
 
       <div class="resources">
-        <strong>Next Steps:</strong> Submit via your bank's secure message app. If unresolved within 30 days, lodge a free dispute with <a href="https://www.afca.org.au/" target="_blank">AFCA</a> or review <a href="https://moneysmart.gov.au/home-loans/mortgage-offset-accounts" target="_blank">Moneysmart Guidance</a>.
+        <strong>Next Steps:</strong> Submit via your bank's secure message app. If unresolved within 30 days, lodge a free dispute with <a href="https://www.afca.org.au/" target="_blank" rel="noopener noreferrer">AFCA</a> or review <a href="https://moneysmart.gov.au/home-loans/mortgage-offset-accounts" target="_blank" rel="noopener noreferrer">Moneysmart Guidance</a>.
       </div>
     </div>
 
     <div class="disclosure-paragraph">
       <strong>Note &amp; Limitations:</strong> This audit uses single-month average snapshot estimates. Exact daily bank calculations may vary due to mid-cycle balance changes, multiple linked offset accounts, non-standard statement cut-off dates, or leap-year day counts ($365$ vs $366$). This tool runs 100% locally in your browser. Anonymous usage metrics are tracked via Google Analytics for performance logging.
-    </div>
-  </div>
+  </section>
+
+  <section class="card content" aria-labelledby="how-it-works">
+    <h2 id="how-it-works">How this offset check works</h2>
+    <p>The tool uses the daily interest method that Australian lenders use. It calculates two figures for your statement cycle:</p>
+    <ul>
+      <li><strong>Expected interest with offset:</strong> (loan balance minus offset balance) × interest rate ÷ 365 × cycle days.</li>
+      <li><strong>Expected interest without offset:</strong> loan balance × interest rate ÷ 365 × cycle days.</li>
+    </ul>
+    <p>The tool then compares the interest your bank charged with both figures. A tolerance buffer allows for small differences from daily balance changes. You can change the buffer, the day-count basis and the days the offset was active under Advanced Calculation Knobs.</p>
+  </section>
+
+  <section class="card content" aria-labelledby="verify-linked">
+    <h2 id="verify-linked">How to verify your offset account is linked</h2>
+    <ol>
+      <li>Open your banking app or internet banking and select your home loan.</li>
+      <li>Find the linked or connected accounts section. The guide under the checklist above gives the path for CBA, ANZ, Westpac, NAB and Macquarie.</li>
+      <li>Confirm that your offset account appears there and is linked to the correct loan. Then tick checks #1 and #2.</li>
+      <li>Find the interest charged for one statement cycle. Enter it with your average loan balance, average offset balance, interest rate and cycle days.</li>
+    </ol>
+  </section>
+
+  <section class="card content" aria-labelledby="results">
+    <h2 id="results">Understanding your results</h2>
+    <ul>
+      <li><strong>SAFE: Offset Applied.</strong> The interest charged is within the tolerance of the expected interest with offset. If the offset saving is smaller than the tolerance, the tool cannot rule out a linking failure.</li>
+      <li><strong>ALERT: Offset Likely Failed.</strong> The interest charged is close to the interest on the full loan balance. Your offset is probably not reducing your interest.</li>
+      <li><strong>UNCERTAIN / PARTIAL.</strong> The interest charged is between the two estimates. This usually means that your balances changed during the cycle, or that the offset was linked partway through.</li>
+      <li><strong>LOWER THAN EXPECTED.</strong> The interest charged is below the expected interest with offset. Check your balances, rate, cycle days and active days.</li>
+    </ul>
+  </section>
+
+  <section class="card content" aria-labelledby="failed">
+    <h2 id="failed">What to do if your offset account failed</h2>
+    <ol>
+      <li>In the action box that appears with an alert, select the failure scenario. Then copy the message.</li>
+      <li>Send the message through your bank's secure messaging. Ask the bank to confirm the linking status, recalculate your interest and refund any overcharge.</li>
+      <li>If the bank does not resolve your complaint within 30 days, lodge a free complaint with <a href="https://www.afca.org.au/" target="_blank" rel="noopener noreferrer">AFCA</a>.</li>
+    </ol>
+    <p>For more about how offset accounts work, read the <a href="https://moneysmart.gov.au/home-loans/mortgage-offset-accounts" target="_blank" rel="noopener noreferrer">Moneysmart guide to offset accounts</a>.</p>
+  </section>
+
+  <section class="card content" aria-labelledby="faq">
+    <h2 id="faq">Frequently asked questions</h2>
+    <h3>How do I check if my offset account is linked?</h3>
+    <p>Open your banking app, select your home loan and look for the linked or connected accounts section. Your offset account should appear there. To confirm that the offset reduces your interest, enter the figures for one statement cycle into this tool and compare the interest charged with the expected interest.</p>
+    <h3>Why is my mortgage interest higher than expected with an offset account?</h3>
+    <p>Your offset account may not be linked to your loan, may never have been opened, or may have been linked late. Interest can also differ when your loan or offset balance changes during the cycle, because banks calculate interest on daily balances. Use average balances for the cycle. If the offset was linked partway through the cycle, set the days it was active under Advanced Calculation Knobs.</p>
+    <h3>What should I do if my offset account failed?</h3>
+    <p>Send your bank a secure message. Ask it to confirm the linking status, recalculate your interest and refund any overcharge. When the tool shows an alert, it creates a message that you can copy. If the bank does not resolve your complaint within 30 days, lodge a free complaint with the Australian Financial Complaints Authority (<a href="https://www.afca.org.au/" target="_blank" rel="noopener noreferrer">AFCA</a>).</p>
+    <h3>Is my financial data sent anywhere?</h3>
+    <p>No. All calculations run in your browser, and the tool does not send or store the figures you enter. The site uses Google Analytics to collect anonymous usage metrics.</p>
+  </section>
+
+  <section class="card content" aria-labelledby="disclaimer">
+    <h2 id="disclaimer">Important notice and disclaimer</h2>
+    <p><strong>No financial advice.</strong> This tool gives general calculations for audit purposes only. It does not consider your personal financial situation, objectives or needs.</p>
+    <p><strong>Check your results yourself.</strong> Results depend on the data you enter. You are responsible for your own checks, and for confirming the linking status with your bank or lender.</p>
+    <p><strong>Get professional advice.</strong> Before you act on your home loan or offset accounts, talk to a licensed financial adviser, mortgage broker or credit professional.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Built by <a href="https://arthurku.com" rel="author">Arthur Ku</a>. Last updated <time datetime="2026-10-17">17 October 2026</time>.</p>
+</footer>
 </div>
 
 <script>

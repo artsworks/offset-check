@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://offset-check.arthurku.com/sitemap.xml
