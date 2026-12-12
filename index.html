@@ -1,14 +1,336 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
-  <!-- Google Analytics Tag -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TKKZS8E7BN"></script>
+  <!-- Google Analytics & Consent Mode v2 -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-TKKZS8E7BN');
+    (function () {
+      'use strict';
+
+      var GA_ID = 'G-TKKZS8E7BN';
+      var APP_NAME = 'offset_check';
+      var CONSENT_COOKIE = 'ak_consent';
+      var CONSENT_MAX_AGE = 15552000;
+      var EEA_UK_REGIONS = [
+        'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+        'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+        'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB'
+      ];
+      var EEA_UK_TIMEZONES = new Set([
+        'Europe/London', 'Europe/Belfast', 'Europe/Dublin', 'Europe/Paris',
+        'Europe/Berlin', 'Europe/Busingen', 'Europe/Amsterdam', 'Europe/Brussels',
+        'Europe/Luxembourg', 'Europe/Madrid', 'Europe/Lisbon', 'Europe/Rome',
+        'Europe/Vatican', 'Europe/San_Marino', 'Europe/Vienna', 'Europe/Prague',
+        'Europe/Warsaw', 'Europe/Budapest', 'Europe/Bucharest', 'Europe/Sofia',
+        'Europe/Athens', 'Europe/Helsinki', 'Europe/Mariehamn', 'Europe/Stockholm',
+        'Europe/Oslo', 'Europe/Copenhagen', 'Europe/Tallinn', 'Europe/Riga',
+        'Europe/Vilnius', 'Europe/Bratislava', 'Europe/Ljubljana', 'Europe/Zagreb',
+        'Europe/Malta', 'Europe/Nicosia', 'Asia/Nicosia', 'Europe/Vaduz',
+        'Europe/Gibraltar', 'Europe/Jersey', 'Europe/Guernsey', 'Europe/Isle_of_Man',
+        'Atlantic/Reykjavik', 'Atlantic/Canary', 'Atlantic/Madeira',
+        'Atlantic/Azores', 'Atlantic/Faroe', 'Arctic/Longyearbyen',
+        'GB', 'GB-Eire', 'Eire', 'CET', 'MET', 'WET', 'EET',
+        'Poland', 'Portugal', 'Iceland'
+      ]);
+      var FORBIDDEN_EVENT_KEYS = new Set([
+        'loanBalance', 'offsetBalance', 'interestRate', 'actualCharged',
+        'diff', 'pctDiff', 'actualSaving', 'estimatedOvercharge',
+        'expectedWithOffset', 'expectedWithoutOffset'
+      ]);
+
+      function getLocationInfo() {
+        var loc = window.location || {};
+        return {
+          protocol: typeof loc.protocol === 'string' ? loc.protocol : '',
+          hostname: typeof loc.hostname === 'string' ? loc.hostname.toLowerCase() : '',
+          search: typeof loc.search === 'string' ? loc.search : ''
+        };
+      }
+
+      function isArthurKuHost(hostname) {
+        return hostname === 'arthurku.com' || hostname.endsWith('.arthurku.com');
+      }
+
+      function checkLocalOrDisabled(locInfo) {
+        var host = locInfo.hostname;
+        if (
+          locInfo.protocol === 'file:' ||
+          host === '' ||
+          host === 'localhost' ||
+          host === '127.0.0.1' ||
+          host === '[::1]' ||
+          host === '::1' ||
+          host.endsWith('.local')
+        ) {
+          return true;
+        }
+        try {
+          if (window.localStorage && window.localStorage.getItem('ga_disable') === '1') {
+            return true;
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      function hasQueryParam(search, name, expectedValue) {
+        try {
+          if (!search) return false;
+          var params = new URLSearchParams(search);
+          return params.get(name) === expectedValue;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function getConsentCookie() {
+        try {
+          var raw = typeof document !== 'undefined' && typeof document.cookie === 'string' ? document.cookie : '';
+          if (!raw) return null;
+          var parts = raw.split(';');
+          for (var i = 0; i < parts.length; i++) {
+            var part = parts[i].trim();
+            if (part.indexOf(CONSENT_COOKIE + '=') === 0) {
+              var value = decodeURIComponent(part.slice(CONSENT_COOKIE.length + 1));
+              if (value === 'granted' || value === 'denied') {
+                return value;
+              }
+            }
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function setConsentCookie(value, locInfo) {
+        if (value !== 'granted' && value !== 'denied') return;
+        try {
+          var attrs = [
+            CONSENT_COOKIE + '=' + value,
+            'Max-Age=' + CONSENT_MAX_AGE,
+            'Path=/',
+            'SameSite=Lax'
+          ];
+          if (locInfo.protocol === 'https:') {
+            attrs.push('Secure');
+          }
+          if (isArthurKuHost(locInfo.hostname)) {
+            attrs.push('Domain=.arthurku.com');
+          }
+          document.cookie = attrs.join('; ');
+        } catch (e) {}
+      }
+
+      function isEeaUkTimezone() {
+        try {
+          var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          return Boolean(tz && EEA_UK_TIMEZONES.has(tz));
+        } catch (e) {
+          return false;
+        }
+      }
+
+      var locInfo = getLocationInfo();
+      var isLocal = checkLocalOrDisabled(locInfo);
+
+      if (isLocal) {
+        window['ga-disable-' + GA_ID] = true;
+      }
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      window.gtag = window.gtag || gtag;
+
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'granted'
+      });
+
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: EEA_UK_REGIONS,
+        wait_for_update: 500
+      });
+
+      var savedConsent = getConsentCookie();
+      if (savedConsent === 'granted' || savedConsent === 'denied') {
+        gtag('consent', 'update', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: savedConsent
+        });
+      }
+
+      if (!isLocal) {
+        gtag('set', 'ads_data_redaction', true);
+        gtag('js', new Date());
+        gtag('set', { app_name: APP_NAME });
+
+        var config = {
+          app_name: APP_NAME,
+          cookie_flags: 'SameSite=Lax;Secure',
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false
+        };
+        if (isArthurKuHost(locInfo.hostname)) {
+          config.cookie_domain = 'arthurku.com';
+        }
+        if (hasQueryParam(locInfo.search, 'ga_debug', '1')) {
+          config.debug_mode = true;
+        }
+        gtag('config', GA_ID, config);
+      }
+
+      function track(eventName, params) {
+        if (isLocal || !eventName) return;
+        try {
+          if (params && typeof params === 'object') {
+            var clean = {};
+            var keys = Object.keys(params);
+            for (var i = 0; i < keys.length; i++) {
+              var key = keys[i];
+              if (!FORBIDDEN_EVENT_KEYS.has(key) && params[key] !== undefined) {
+                clean[key] = params[key];
+              }
+            }
+            gtag('event', eventName, clean);
+          } else {
+            gtag('event', eventName);
+          }
+        } catch (e) {}
+      }
+
+      var bannerEl = null;
+      var lastFocusedBeforeBanner = null;
+
+      function hideBanner(restoreFocus) {
+        if (bannerEl) {
+          bannerEl.hidden = true;
+        }
+        if (restoreFocus && lastFocusedBeforeBanner && typeof lastFocusedBeforeBanner.focus === 'function') {
+          try {
+            lastFocusedBeforeBanner.focus();
+          } catch (e) {}
+        }
+        lastFocusedBeforeBanner = null;
+      }
+
+      function applyConsentChoice(choice) {
+        setConsentCookie(choice, locInfo);
+        gtag('consent', 'update', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: choice
+        });
+        hideBanner(true);
+      }
+
+      function ensureBanner() {
+        if (bannerEl || typeof document === 'undefined' || !document.body) return bannerEl;
+        var el = document.createElement('div');
+        el.id = 'akConsentBanner';
+        el.className = 'ak-consent-banner';
+        el.setAttribute('role', 'region');
+        el.setAttribute('aria-label', 'Analytics consent');
+        el.hidden = true;
+
+        var text = document.createElement('p');
+        text.className = 'ak-consent-text';
+        text.textContent = 'This site uses Google Analytics for anonymous usage metrics \u2014 your financial figures never leave your browser. Allow analytics cookies?';
+
+        var actions = document.createElement('div');
+        actions.className = 'ak-consent-actions';
+
+        var acceptBtn = document.createElement('button');
+        acceptBtn.type = 'button';
+        acceptBtn.className = 'ak-consent-btn ak-consent-accept';
+        acceptBtn.textContent = 'Accept';
+        acceptBtn.addEventListener('click', function () {
+          applyConsentChoice('granted');
+        });
+
+        var declineBtn = document.createElement('button');
+        declineBtn.type = 'button';
+        declineBtn.className = 'ak-consent-btn ak-consent-decline';
+        declineBtn.textContent = 'Decline';
+        declineBtn.addEventListener('click', function () {
+          applyConsentChoice('denied');
+        });
+
+        actions.appendChild(acceptBtn);
+        actions.appendChild(declineBtn);
+        el.appendChild(text);
+        el.appendChild(actions);
+        document.body.appendChild(el);
+        bannerEl = el;
+        return bannerEl;
+      }
+
+      function showBanner(focusFirstControl) {
+        var el = ensureBanner();
+        if (!el) return;
+        el.hidden = false;
+        if (focusFirstControl) {
+          lastFocusedBeforeBanner = document.activeElement || null;
+          var btn = el.querySelector('.ak-consent-accept');
+          if (btn && typeof btn.focus === 'function') {
+            try {
+              btn.focus();
+            } catch (e) {}
+          }
+        }
+      }
+
+      function openConsentPreferences() {
+        if (typeof document === 'undefined') return;
+        if (document.body) {
+          showBanner(true);
+        } else if (typeof document.addEventListener === 'function') {
+          document.addEventListener('DOMContentLoaded', function () {
+            showBanner(true);
+          }, { once: true });
+        }
+      }
+
+      if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+        document.addEventListener('click', function (e) {
+          var trigger = e.target && e.target.closest ? e.target.closest('[data-consent-open]') : null;
+          if (trigger) {
+            e.preventDefault();
+            openConsentPreferences();
+          }
+        });
+      }
+
+      var shouldShowBanner = (!isLocal && !savedConsent && isEeaUkTimezone()) || hasQueryParam(locInfo.search, 'show_consent', '1');
+
+      function onDomReady() {
+        if (shouldShowBanner) {
+          showBanner(false);
+        }
+      }
+
+      if (typeof document !== 'undefined') {
+        if (document.readyState === 'loading' && typeof document.addEventListener === 'function') {
+          document.addEventListener('DOMContentLoaded', onDomReady, { once: true });
+        } else {
+          onDomReady();
+        }
+      }
+
+      window.akAnalytics = {
+        track: track,
+        openConsentPreferences: openConsentPreferences
+      };
+    })();
   </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TKKZS8E7BN"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -102,7 +424,7 @@
         "name": "Is my financial data sent anywhere?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. All calculations run in your browser and the tool never sends or stores the figures you enter. The site uses Google Analytics for anonymous page-visit counts only."
+          "text": "No. All calculations run in your browser and the tool never sends or stores the figures you enter. The site uses Google Analytics for anonymous usage metrics (page visits and general feature interactions). No balances, interest rates, or financial figures are ever sent."
         }
       }
     ]
@@ -949,6 +1271,116 @@
       gap: 8px;
     }
 
+    .footer-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .footer-link-btn:hover {
+      color: var(--text-primary);
+    }
+
+    /* Analytics consent banner */
+    .ak-consent-banner {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 600px;
+      z-index: 1000;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ak-consent-banner[hidden] {
+      display: none;
+    }
+
+    .ak-consent-text {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    .ak-consent-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .ak-consent-btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .ak-consent-accept {
+      background-color: var(--cta-bg);
+      color: var(--cta-text);
+      border: 1px solid var(--cta-bg);
+      font-weight: 800;
+    }
+
+    .ak-consent-accept:hover {
+      background-color: var(--cta-bg-hover);
+      border-color: var(--cta-bg-hover);
+    }
+
+    .ak-consent-decline {
+      background-color: var(--recessed);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .ak-consent-decline:hover {
+      border-color: var(--focus);
+      background-color: #17233a;
+    }
+
+    @media (min-width: 540px) {
+      .ak-consent-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .ak-consent-actions {
+        flex-shrink: 0;
+        flex-wrap: nowrap;
+      }
+    }
+
+    @media (max-width: 539px) {
+      .ak-consent-actions {
+        width: 100%;
+      }
+
+      .ak-consent-btn {
+        flex: 1 1 0;
+      }
+    }
+
     .sr-only {
       position: absolute;
       width: 1px;
@@ -1149,7 +1581,7 @@
                 <span class="step-num" aria-hidden="true">3</span>
                 <div>
                   <div class="step-title">Escalate for free if unresolved in 30 days</div>
-                  <p class="step-body">If your bank does not fix the issue and refund overcharged interest within 30 days, lodge a free complaint with <a href="https://www.afca.org.au/" target="_blank" rel="noopener noreferrer">AFCA</a>. You can also read <a href="https://moneysmart.gov.au/home-loans/mortgage-offset-accounts" target="_blank" rel="noopener noreferrer">Moneysmart's offset guide</a>.</p>
+                  <p class="step-body">If your bank does not fix the issue and refund overcharged interest within 30 days, lodge a free complaint with <a href="https://www.afca.org.au/" target="_blank" rel="noopener noreferrer" data-resource="afca" data-link-location="action_card">AFCA</a>. You can also read <a href="https://moneysmart.gov.au/home-loans/mortgage-offset-accounts" target="_blank" rel="noopener noreferrer" data-resource="moneysmart" data-link-location="action_card">Moneysmart's offset guide</a>.</p>
                 </div>
               </div>
             </li>
@@ -1159,7 +1591,7 @@
 
       <!-- 4 Below-the-Fold Accordions -->
       <section class="accordions" aria-label="Help and information">
-        <details class="accordion">
+        <details class="accordion" data-ui-section="bank_app_guide">
           <summary>
             <span>How to check your offset in your bank app</span>
             <svg class="chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1174,7 +1606,7 @@
           </div>
         </details>
 
-        <details class="accordion">
+        <details class="accordion" data-ui-section="how_calculated">
           <summary>
             <span>How we calculate your expected interest</span>
             <svg class="chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1191,7 +1623,7 @@
           </div>
         </details>
 
-        <details class="accordion">
+        <details class="accordion" data-ui-section="asic_findings">
           <summary>
             <span>Why check your offset? (ASIC findings)</span>
             <svg class="chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1199,17 +1631,17 @@
             </svg>
           </summary>
           <div class="accordion-body">
-            <p>In <a href="https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-173mr-hidden-mortgage-offset-failures-costing-australians-millions-in-lost-interest-savings/" target="_blank" rel="noopener noreferrer">ASIC Media Release 26-173MR</a> and <a href="https://www.asic.gov.au/regulatory-resources/find-a-document/reports/rep-837-offsets-out-of-mind-banks-fall-short-on-mortgage-offset-account-promises/" target="_blank" rel="noopener noreferrer">Report 837</a>, ASIC found banks had failed to open or link thousands of offset accounts as promised — costing Australians millions in lost interest savings.</p>
+            <p>In <a href="https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-173mr-hidden-mortgage-offset-failures-costing-australians-millions-in-lost-interest-savings/" target="_blank" rel="noopener noreferrer" data-resource="asic_mr" data-link-location="asic_accordion">ASIC Media Release 26-173MR</a> and <a href="https://www.asic.gov.au/regulatory-resources/find-a-document/reports/rep-837-offsets-out-of-mind-banks-fall-short-on-mortgage-offset-account-promises/" target="_blank" rel="noopener noreferrer" data-resource="asic_rep837" data-link-location="asic_accordion">Report 837</a>, ASIC found banks had failed to open or link thousands of offset accounts as promised — costing Australians millions in lost interest savings.</p>
             <p>If this tool shows an alert:</p>
             <ol>
               <li>Check your banking app to see if the offset is linked to your loan.</li>
               <li>Send your bank a secure message asking them to check linking, recalculate interest, and refund any overcharge.</li>
-              <li>If unresolved after 30 days, lodge a free complaint with <a href="https://www.afca.org.au/" target="_blank" rel="noopener noreferrer">AFCA</a>.</li>
+              <li>If unresolved after 30 days, lodge a free complaint with <a href="https://www.afca.org.au/" target="_blank" rel="noopener noreferrer" data-resource="afca" data-link-location="asic_accordion">AFCA</a>.</li>
             </ol>
           </div>
         </details>
 
-        <details class="accordion">
+        <details class="accordion" data-ui-section="privacy_faq">
           <summary>
             <span>Privacy &amp; frequently asked questions</span>
             <svg class="chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1218,7 +1650,7 @@
           </summary>
           <div class="accordion-body">
             <h3>Is my financial data sent anywhere?</h3>
-            <p>No. All calculations happen right here in your browser. Nothing you type is sent or saved. The site uses Google Analytics for anonymous page-visit counts only.</p>
+            <p>No. All calculations happen right here in your browser. Nothing you type is sent or saved. The site uses Google Analytics for anonymous usage metrics (page visits and general feature interactions). No balances, interest rates, or financial figures are ever sent.</p>
 
             <h3>What if my balances changed during the month?</h3>
             <p>Use rough average balances for the month. Small swings are covered by our 15% buffer. Big deposits or withdrawals can cause an "Unclear" result — if that happens, check your bank app directly.</p>
@@ -1235,7 +1667,7 @@
 
     <footer class="site-footer">
       <p><strong>General information only — not financial advice.</strong> Estimates use single-month snapshots and may differ slightly from daily bank calculations. Always confirm offset linking directly with your lender.</p>
-      <p>Built by <a href="https://arthurku.com" rel="author">Arthur Ku</a>. Last updated <time datetime="2026-12-12">12 December 2026</time>.</p>
+      <p>Built by <a href="https://arthurku.com" rel="author" data-resource="author_site" data-link-location="footer">Arthur Ku</a>. Last updated <time datetime="2026-12-12">12 December 2026</time>. <button type="button" class="footer-link-btn" data-consent-open>Analytics preferences</button></p>
     </footer>
   </div>
 
@@ -1283,6 +1715,10 @@
 
       const BUFFER_RATIO = 0.15;
 
+      const track = (eventName, params) => {
+        window.akAnalytics?.track?.(eventName, params);
+      };
+
       const state = {
         months: [],
         selectedMonthIndex: 0,
@@ -1293,6 +1729,9 @@
         lastResult: null,
         copyTimer: null
       };
+
+      let midMonthTimer = null;
+      let midMonthStartVerdict = null;
 
       // DOM elements
       const form = document.getElementById('offsetForm');
@@ -1312,6 +1751,7 @@
       const verdictSummary = document.getElementById('verdictSummary');
       const verdictNote = document.getElementById('verdictNote');
 
+      const mathDetails = document.getElementById('mathDetails');
       const mathWithout = document.getElementById('mathWithout');
       const mathExpected = document.getElementById('mathExpected');
       const mathCharged = document.getElementById('mathCharged');
@@ -1422,6 +1862,10 @@
             btn.setAttribute('aria-pressed', String(bank.id === state.selectedBank));
             btn.addEventListener('click', () => {
               selectBank(bank.id);
+              track('bank_guide_select', {
+                bank_id: bank.id,
+                link_location: container.dataset.bankSelector === 'result' ? 'result_card' : 'accordion'
+              });
             });
             container.appendChild(btn);
           });
@@ -1476,28 +1920,32 @@
 
         if (!Number.isFinite(loan) || loan <= 0) {
           setFieldError(loanInput, 'loanError', 'Enter your home loan balance (above $0).');
-          errors.push({ input: loanInput, msg: 'home loan balance' });
+          errors.push({ key: 'loan', input: loanInput, msg: 'home loan balance' });
         }
 
         if (!Number.isFinite(offset) || offset <= 0) {
           setFieldError(offsetInput, 'offsetError', 'Enter your offset balance (above $0).');
-          errors.push({ input: offsetInput, msg: 'offset balance' });
+          errors.push({ key: 'offset', input: offsetInput, msg: 'offset balance' });
         }
 
         if (!Number.isFinite(rate) || rate <= 0 || rate > 30) {
           setFieldError(rateInput, 'rateError', 'Enter your annual interest rate (for example, 6.25).');
-          errors.push({ input: rateInput, msg: 'interest rate' });
+          errors.push({ key: 'rate', input: rateInput, msg: 'interest rate' });
         }
 
         if (!Number.isFinite(charged) || charged < 0) {
           setFieldError(chargedInput, 'chargedError', 'Enter the interest amount your bank charged.');
-          errors.push({ input: chargedInput, msg: 'interest charged' });
+          errors.push({ key: 'charged', input: chargedInput, msg: 'interest charged' });
         }
 
         if (errors.length > 0) {
           formErrorSummary.textContent = `Please check: ${errors.map(e => e.msg).join(', ')}.`;
           formErrorSummary.classList.add('visible');
           errors[0].input.focus();
+          track('form_validation_error', {
+            error_count: errors.length,
+            error_fields: errors.map(e => e.key).join(',')
+          });
           return null;
         }
 
@@ -1664,11 +2112,39 @@ Thank you.`;
 
       function runCheck(shouldFocus) {
         const values = validateInputs();
-        if (!values) return;
+        if (!values) return null;
         state.hasChecked = true;
         const monthInfo = getSelectedMonth();
         const res = computeResult(values, monthInfo, state.activeDays);
         renderResult(res, shouldFocus);
+        return res;
+      }
+
+      function cancelMidMonthTimer() {
+        if (midMonthTimer !== null) {
+          clearTimeout(midMonthTimer);
+          midMonthTimer = null;
+        }
+        midMonthStartVerdict = null;
+      }
+
+      function scheduleMidMonthAdjust() {
+        if (midMonthTimer !== null) {
+          clearTimeout(midMonthTimer);
+        }
+        midMonthTimer = setTimeout(() => {
+          const prevVerdict = midMonthStartVerdict;
+          midMonthTimer = null;
+          midMonthStartVerdict = null;
+          const res = state.lastResult;
+          if (res) {
+            track('mid_month_adjust', {
+              action: 'adjust',
+              result_status: res.verdict,
+              verdict_changed: prevVerdict !== null && prevVerdict !== res.verdict
+            });
+          }
+        }, 1200);
       }
 
       function resetCopyButton() {
@@ -1685,6 +2161,9 @@ Thank you.`;
         copyBtn.textContent = 'Copied ✓';
         copyBtn.classList.add('copied');
         copyStatus.textContent = 'Message copied to clipboard.';
+        track('complaint_template_copy', {
+          failure_type: failureTypeSelect.value
+        });
         state.copyTimer = setTimeout(() => {
           resetCopyButton();
           copyStatus.textContent = '';
@@ -1710,10 +2189,20 @@ Thank you.`;
       // Event listeners
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        runCheck(true);
+        cancelMidMonthTimer();
+        const res = runCheck(true);
+        if (res) {
+          track('calculation_complete', {
+            result_status: res.verdict,
+            cycle_days: res.monthInfo.cycleDays,
+            month_offset: state.selectedMonthIndex,
+            mid_month_active: res.activeDays < res.monthInfo.cycleDays
+          });
+        }
       });
 
       tryExampleBtn.addEventListener('click', () => {
+        cancelMidMonthTimer();
         const monthInfo = getSelectedMonth();
         state.activeDays = monthInfo.cycleDays;
         state.activeDaysCustomised = false;
@@ -1733,9 +2222,11 @@ Thank you.`;
 
         clearAllErrors();
         runCheck(true);
+        track('try_example_click');
       });
 
       monthSelect.addEventListener('change', () => {
+        cancelMidMonthTimer();
         state.selectedMonthIndex = parseInt(monthSelect.value, 10) || 0;
         const monthInfo = getSelectedMonth();
         state.activeDays = monthInfo.cycleDays;
@@ -1745,27 +2236,60 @@ Thank you.`;
         }
       });
 
+      mathDetails.addEventListener('toggle', () => {
+        if (mathDetails.open) {
+          track('math_breakdown_open', {
+            result_status: state.lastResult ? state.lastResult.verdict : 'unknown'
+          });
+        }
+      });
+
       daysMinusBtn.addEventListener('click', () => {
         if (state.activeDays > 1) {
+          if (midMonthTimer === null) {
+            midMonthStartVerdict = state.lastResult ? state.lastResult.verdict : null;
+          }
           state.activeDays -= 1;
           state.activeDaysCustomised = state.activeDays < getSelectedMonth().cycleDays;
-          runCheck(false);
+          const res = runCheck(false);
+          if (res) {
+            scheduleMidMonthAdjust();
+          } else {
+            cancelMidMonthTimer();
+          }
         }
       });
 
       daysPlusBtn.addEventListener('click', () => {
         const maxDays = getSelectedMonth().cycleDays;
         if (state.activeDays < maxDays) {
+          if (midMonthTimer === null) {
+            midMonthStartVerdict = state.lastResult ? state.lastResult.verdict : null;
+          }
           state.activeDays += 1;
           state.activeDaysCustomised = state.activeDays < maxDays;
-          runCheck(false);
+          const res = runCheck(false);
+          if (res) {
+            scheduleMidMonthAdjust();
+          } else {
+            cancelMidMonthTimer();
+          }
         }
       });
 
       resetDaysBtn.addEventListener('click', () => {
+        const prevVerdict = state.lastResult ? state.lastResult.verdict : null;
+        cancelMidMonthTimer();
         state.activeDays = getSelectedMonth().cycleDays;
         state.activeDaysCustomised = false;
-        runCheck(false);
+        const res = runCheck(false);
+        if (res) {
+          track('mid_month_adjust', {
+            action: 'reset',
+            result_status: res.verdict,
+            verdict_changed: prevVerdict !== null && prevVerdict !== res.verdict
+          });
+        }
       });
 
       failureTypeSelect.addEventListener('change', () => {
@@ -1773,6 +2297,9 @@ Thank you.`;
           updateMessageTemplate(state.lastResult);
           resetCopyButton();
         }
+        track('complaint_scenario_select', {
+          failure_type: failureTypeSelect.value
+        });
       });
 
       copyBtn.addEventListener('click', () => {
@@ -1781,6 +2308,26 @@ Thank you.`;
           navigator.clipboard.writeText(text).then(showCopiedFeedback).catch(() => fallbackCopy(text));
         } else {
           fallbackCopy(text);
+        }
+      });
+
+      document.querySelectorAll('details.accordion[data-ui-section]').forEach(el => {
+        el.addEventListener('toggle', () => {
+          if (el.open) {
+            track('accordion_open', {
+              ui_section: el.dataset.uiSection
+            });
+          }
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        const link = e.target && e.target.closest ? e.target.closest('a[data-resource]') : null;
+        if (link) {
+          track('outbound_resource_click', {
+            resource_name: link.dataset.resource,
+            link_location: link.dataset.linkLocation
+          });
         }
       });
 
