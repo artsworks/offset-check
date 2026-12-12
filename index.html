@@ -13,9 +13,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mortgage Offset Health Check Australia | Verify Interest</title>
-  <meta name="description" content="Check whether your Australian mortgage offset account is correctly linked by comparing expected interest with the amount your bank charged. Free, private, runs in your browser.">
+  <meta name="description" content="Check whether your Australian mortgage offset account is correctly linked in under 2 minutes. Free, private, runs in your browser.">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#0b1120">
   <link rel="canonical" href="https://offset-check.arthurku.com/">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -28,16 +28,16 @@
   <meta property="og:site_name" content="Mortgage Offset Health Check">
   <meta property="og:locale" content="en_AU">
   <meta property="og:title" content="Mortgage Offset Health Check Australia | Verify Interest">
-  <meta property="og:description" content="Check whether your Australian mortgage offset account is correctly linked by comparing expected interest with the amount your bank charged. Free, private, runs in your browser.">
+  <meta property="og:description" content="Check whether your Australian mortgage offset account is correctly linked in under 2 minutes. Free, private, runs in your browser.">
   <meta property="og:url" content="https://offset-check.arthurku.com/">
   <meta property="og:image" content="https://offset-check.arthurku.com/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mortgage Offset Health Check: audit unlinked or non-functioning home loan offset accounts.">
+  <meta property="og:image:alt" content="Mortgage Offset Health Check: verify your home loan offset account is saving you interest.">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mortgage Offset Health Check Australia | Verify Interest">
-  <meta name="twitter:description" content="Check whether your Australian mortgage offset account is correctly linked by comparing expected interest with the amount your bank charged. Free, private, runs in your browser.">
+  <meta name="twitter:description" content="Check whether your Australian mortgage offset account is correctly linked in under 2 minutes. Free, private, runs in your browser.">
   <meta name="twitter:image" content="https://offset-check.arthurku.com/og-image.jpg">
 
   <script type="application/ld+json">
@@ -78,7 +78,7 @@
         "name": "How do I check if my offset account is linked?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Open your banking app, select your home loan and look for the linked or connected accounts section. Your offset account should appear there. To confirm that the offset reduces your interest, enter the figures for one statement cycle into this tool and compare the interest charged with the expected interest."
+          "text": "Open your banking app, select your home loan and look for the linked or connected accounts section. Your offset account should appear there. To confirm it is reducing your interest, enter one month's figures into this tool and compare the interest charged with what you should pay."
         }
       },
       {
@@ -86,7 +86,7 @@
         "name": "Why is my mortgage interest higher than expected with an offset account?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Your offset account may not be linked to your loan, may never have been opened, or may have been linked late. Interest can also differ when your loan or offset balance changes during the cycle, because banks calculate interest on daily balances. Use average balances for the cycle. If the offset was linked partway through the cycle, set the days it was active under Advanced Calculation Knobs."
+          "text": "Your offset account may not be linked to your loan, may never have been opened, or may have been linked partway through the month. Interest can also differ when your loan or offset balance swings during the month, because banks calculate interest daily."
         }
       },
       {
@@ -94,7 +94,7 @@
         "name": "What should I do if my offset account failed?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Send your bank a secure message. Ask it to confirm the linking status, recalculate your interest and refund any overcharge. When the tool shows an alert, it creates a message that you can copy. If the bank does not resolve your complaint within 30 days, lodge a free complaint with the Australian Financial Complaints Authority (AFCA)."
+          "text": "Send your bank a secure message asking them to confirm linking status, recalculate your interest and refund any overcharge. When this tool detects a likely failure, it generates a ready-to-copy message. If the bank does not resolve your complaint within 30 days, lodge a free complaint with the Australian Financial Complaints Authority (AFCA)."
         }
       },
       {
@@ -102,546 +102,1703 @@
         "name": "Is my financial data sent anywhere?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. All calculations run in your browser, and the tool does not send or store the figures you enter. The site uses Google Analytics to collect anonymous usage metrics."
+          "text": "No. All calculations run in your browser and the tool never sends or stores the figures you enter. The site uses Google Analytics for anonymous page-visit counts only."
         }
       }
     ]
   }
   </script>
+
   <style>
     :root {
-      --bg: #0f172a;
-      --card-bg: #1e293b;
-      --accent: #3b82f6;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --success: #22c55e;
-      --danger: #ef4444;
-      --warning: #f59e0b;
+      --bg: #0b1120;
+      --surface: #131d33;
+      --recessed: #0f172a;
+      --border: #475569;
+      --focus: #60a5fa;
+      --text-primary: #ffffff;
+      --text-secondary: #e2e8f0;
+      --text-hint: #cbd5e1;
+      --safe: #22c55e;
+      --safe-text: #86efac;
+      --uncertain: #f59e0b;
+      --uncertain-text: #fcd34d;
+      --alert: #ef4444;
+      --alert-text: #fca5a5;
       --info: #38bdf8;
-      --border: #334155;
+      --link: #7dd3fc;
+      --cta-bg: #38bdf8;
+      --cta-bg-hover: #7dd3fc;
+      --cta-text: #0b1120;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    body { background-color: var(--bg); color: var(--text); display: flex; justify-content: center; padding: 20px; min-height: 100vh; }
-    .container { width: 100%; max-width: 580px; display: flex; flex-direction: column; gap: 16px; }
-    
-    .card { background-color: var(--card-bg); border-radius: 12px; padding: 20px; border: 1px solid var(--border); }
-    h1 { font-size: 1.25rem; font-weight: 700; text-align: center; margin-bottom: 4px; }
-    .subtitle { font-size: 0.85rem; color: var(--muted); text-align: center; margin-bottom: 16px; line-height: 1.4; }
-    .subtitle a { color: var(--accent); text-decoration: underline; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    .checklist-box { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 16px; }
-    .checklist-title { font-size: 0.9rem; font-weight: 700; color: var(--text); margin-bottom: 10px; }
-    .checklist-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; cursor: pointer; }
-    .checklist-item input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; }
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
 
-    details.app-guide { margin-top: 8px; font-size: 0.8rem; color: var(--muted); }
-    details.app-guide summary { cursor: pointer; color: var(--accent); font-weight: 600; outline: none; }
-    details.app-guide summary:focus { text-decoration: underline; }
-    .guide-content { margin-top: 8px; background: #162032; padding: 10px; border-radius: 6px; line-height: 1.5; border: 1px solid var(--border); }
+    body {
+      background-color: var(--bg);
+      color: var(--text-secondary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 20px 16px 40px;
+    }
 
-    .input-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    label { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
-    .input-wrapper { position: relative; display: flex; align-items: center; }
-    .prefix { position: absolute; left: 12px; color: var(--muted); font-weight: 600; }
-    input[type="text"], input[type="number"], select { width: 100%; padding: 10px 12px 10px 28px; background: #0f172a; border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 1rem; font-weight: 600; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
-    select { padding-left: 12px; }
-    input:hover, select:hover { border-color: #475569; }
-    input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25); }
-    input.no-prefix { padding-left: 12px; }
+    .container {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
 
-    .day-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
-    .btn-day { background: #0f172a; border: 1px solid var(--border); color: var(--text); padding: 8px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: background-color 0.2s, border-color 0.2s, transform 0.1s; }
-    .btn-day:hover { border-color: var(--accent); }
-    .btn-day:active { transform: scale(0.96); }
-    .btn-day.active { background: var(--accent); border-color: var(--accent); }
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
 
-    .status-badge { padding: 16px; border-radius: 8px; text-align: center; margin-top: 12px; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
-    .status-badge.pop { animation: badge-pop 0.3s ease-out; }
-    @keyframes badge-pop { 40% { transform: scale(1.03); } }
-    .status-badge.info { background: rgba(56, 189, 248, 0.15); border: 1px solid var(--info); color: var(--info); }
-    .status-badge.safe { background: rgba(34, 197, 94, 0.15); border: 1px solid var(--success); color: var(--success); }
-    .status-badge.danger { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger); color: var(--danger); }
-    .status-badge.warning { background: rgba(245, 158, 11, 0.15); border: 1px solid var(--warning); color: var(--warning); }
-    
-    .badge-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
-    .badge-desc { font-size: 0.85rem; opacity: 0.9; }
+    a:hover {
+      color: var(--text-primary);
+    }
 
-    .gauge { margin-top: 14px; }
-    .gauge-track { position: relative; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--success), var(--warning) 50%, var(--danger)); }
-    .gauge-marker { position: absolute; inset: 0; transition: transform 0.2s ease-out, opacity 0.2s; }
-    .gauge-marker::before { content: ""; position: absolute; left: -6px; top: -4px; width: 14px; height: 14px; border-radius: 50%; background: var(--text); border: 2px solid var(--bg); }
-    .gauge-labels { display: flex; justify-content: space-between; margin-top: 6px; font-size: 0.72rem; color: var(--muted); }
-    .delta-ok { color: var(--success); }
-    .delta-bad { color: var(--danger); }
-    #deltaDollar { transition: color 0.2s; }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
 
-    .results-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 0.85rem; }
-    .results-table td { padding: 8px 0; border-bottom: 1px solid var(--border); }
-    .results-table tr:last-child td { border-bottom: none; }
-    .val { text-align: right; font-weight: 700; }
+    /* Privacy badge */
+    .privacy-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 1rem;
+      color: var(--text-hint);
+      text-align: center;
+      line-height: 1.4;
+    }
 
-    .action-box { display: none; background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); border-radius: 8px; padding: 14px; margin-top: 16px; font-size: 0.85rem; }
-    .action-title { font-weight: 700; color: var(--danger); margin-bottom: 6px; }
-    .template-area { background: #0f172a; border: 1px solid var(--border); border-radius: 6px; padding: 10px; font-family: monospace; font-size: 0.78rem; color: var(--text); margin: 8px 0; white-space: pre-wrap; word-break: break-word; }
-    .btn-copy { background: var(--accent); border: none; color: white; padding: 6px 12px; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 0.78rem; }
-    .resources { margin-top: 10px; font-size: 0.8rem; color: var(--muted); }
-    .resources a { color: var(--accent); text-decoration: underline; }
+    .privacy-badge svg {
+      flex-shrink: 0;
+      color: var(--safe);
+    }
+
+    /* Header */
+    .page-header {
+      text-align: left;
+      padding: 4px 2px 0;
+    }
+
+    h1 {
+      font-size: clamp(1.625rem, 5vw, 1.875rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .lead {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 20px;
+    }
+
+    /* Example row */
+    .form-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-top-text {
+      font-size: 1rem;
+      color: var(--text-hint);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 10px 18px;
+      background-color: var(--recessed);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--focus);
+      background-color: #17233a;
+    }
+
+    /* Form fields */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .field label {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .hint {
+      font-size: 1rem;
+      color: var(--text-hint);
+      line-height: 1.4;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .affix {
+      position: absolute;
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: var(--text-hint);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .affix-prefix {
+      left: 16px;
+    }
+
+    .affix-suffix {
+      right: 16px;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      min-height: 56px;
+      background-color: var(--recessed);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 1.375rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input.has-prefix {
+      padding-left: 40px;
+    }
+
+    input.has-suffix {
+      padding-right: 44px;
+    }
+
+    input::placeholder {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    select {
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 12px 38px 12px 14px;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      cursor: pointer;
+    }
+
+    input:hover,
+    select:hover {
+      border-color: #64748b;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--focus);
+      box-shadow: 0 0 0 3px var(--focus);
+    }
+
+    input[aria-invalid="true"] {
+      border-color: var(--alert);
+    }
+
+    .field-error {
+      display: none;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--alert-text);
+      margin-top: 2px;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    /* Primary CTA */
+    .btn-primary {
+      width: 100%;
+      min-height: 58px;
+      padding: 14px 20px;
+      background-color: var(--cta-bg);
+      color: var(--cta-text);
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.15s, transform 0.1s;
+      margin-top: 4px;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--cta-bg-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .form-error-summary {
+      display: none;
+      background-color: rgba(239, 68, 68, 0.14);
+      border: 1px solid var(--alert);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      color: var(--text-primary);
+      font-size: 1rem;
+    }
+
+    .form-error-summary.visible {
+      display: block;
+    }
+
+    /* Results region */
+    .results-section {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .results-section.visible {
+      display: flex;
+    }
+
+    .verdict-card {
+      background-color: var(--surface);
+      border: 2px solid var(--border);
+      border-left-width: 6px;
+      border-radius: 14px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .verdict-card.safe {
+      border-color: var(--safe);
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.12) 0%, var(--surface) 100%);
+    }
+
+    .verdict-card.uncertain {
+      border-color: var(--uncertain);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.12) 0%, var(--surface) 100%);
+    }
+
+    .verdict-card.alert {
+      border-color: var(--alert);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.14) 0%, var(--surface) 100%);
+    }
+
+    .verdict-card.lower {
+      border-color: var(--info);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.12) 0%, var(--surface) 100%);
+    }
+
+    .verdict-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .verdict-card.safe .verdict-tag {
+      background-color: rgba(34, 197, 94, 0.2);
+      color: var(--safe-text);
+    }
+
+    .verdict-card.uncertain .verdict-tag {
+      background-color: rgba(245, 158, 11, 0.2);
+      color: var(--uncertain-text);
+    }
+
+    .verdict-card.alert .verdict-tag {
+      background-color: rgba(239, 68, 68, 0.22);
+      color: var(--alert-text);
+    }
+
+    .verdict-card.lower .verdict-tag {
+      background-color: rgba(56, 189, 248, 0.2);
+      color: #bae6fd;
+    }
+
+    .verdict-headline {
+      font-size: clamp(1.625rem, 4.5vw, 1.75rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .verdict-summary {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .verdict-summary strong {
+      color: var(--text-primary);
+      font-weight: 800;
+    }
+
+    .verdict-note {
+      font-size: 1rem;
+      color: var(--text-hint);
+      background-color: var(--recessed);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    /* See the math toggle */
+    .math-details {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background-color: var(--recessed);
+      overflow: hidden;
+    }
+
+    .math-details summary {
+      list-style: none;
+      min-height: 54px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .math-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .chevron {
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+      color: var(--text-hint);
+    }
+
+    details[open] > summary .chevron {
+      transform: rotate(180deg);
+    }
+
+    .math-body {
+      padding: 4px 16px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .math-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .math-table tr {
+      border-bottom: 1px solid #334155;
+    }
+
+    .math-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .math-table th,
+    .math-table td {
+      padding: 12px 0;
+      font-size: 1rem;
+      vertical-align: top;
+    }
+
+    .math-table th {
+      text-align: left;
+      font-weight: 500;
+      color: var(--text-hint);
+      padding-right: 12px;
+    }
+
+    .math-table td {
+      text-align: right;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .math-delta-safe {
+      color: var(--safe-text) !important;
+    }
+
+    .math-delta-alert {
+      color: var(--alert-text) !important;
+    }
+
+    .math-delta-uncertain {
+      color: var(--uncertain-text) !important;
+    }
+
+    .math-delta-lower {
+      color: #bae6fd !important;
+    }
+
+    .math-meta {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: var(--text-hint);
+    }
+
+    /* Mid-month linking adjuster (only inside Uncertain / Alert, or while customised) */
+    .sub-panel {
+      background-color: var(--recessed);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 16px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sub-panel.visible {
+      display: flex;
+    }
+
+    .sub-panel-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .sub-panel-desc {
+      font-size: 1rem;
+      color: var(--text-hint);
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .stepper-btn {
+      min-width: 52px;
+      min-height: 48px;
+      background-color: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1.5rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stepper-btn:hover:not(:disabled) {
+      background-color: #1e293b;
+    }
+
+    .stepper-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .stepper-value {
+      min-width: 112px;
+      padding: 0 12px;
+      text-align: center;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      line-height: 48px;
+    }
+
+    .btn-link-reset {
+      min-height: 48px;
+      padding: 8px 14px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--link);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-link-reset:hover {
+      border-color: var(--focus);
+      color: var(--text-primary);
+    }
+
+    /* Bank selector pills */
+    .bank-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .bank-pill {
+      min-height: 48px;
+      padding: 10px 16px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .bank-pill:hover {
+      border-color: var(--focus);
+      color: var(--text-primary);
+    }
+
+    .bank-pill[aria-pressed="true"] {
+      background-color: var(--cta-bg);
+      border-color: var(--cta-bg);
+      color: var(--cta-text);
+    }
+
+    .bank-guide-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .bank-guide-box strong {
+      color: var(--text-primary);
+    }
+
+    /* 3-step Alert action card */
+    .action-card {
+      display: none;
+      background-color: var(--surface);
+      border: 2px solid var(--alert);
+      border-radius: 14px;
+      padding: 22px 20px;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .action-card.visible {
+      display: flex;
+    }
+
+    .action-heading {
+      font-size: 1.375rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .action-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .action-step {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background-color: var(--alert);
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .step-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .step-body {
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .template-box {
+      background-color: var(--recessed);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .btn-copy {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 20px;
+      background-color: var(--cta-bg);
+      color: var(--cta-text);
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 1.125rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .btn-copy:hover {
+      background-color: var(--cta-bg-hover);
+    }
+
+    .btn-copy.copied {
+      background-color: var(--safe);
+      color: #052e16;
+    }
+
+    /* Below-the-fold accordions */
+    .accordions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .accordion {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .accordion > summary {
+      list-style: none;
+      min-height: 58px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .accordion > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .accordion > summary:hover {
+      background-color: #182540;
+    }
+
+    .accordion-body {
+      padding: 4px 20px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .accordion-body h3 {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 6px;
+    }
+
+    .accordion-body ul,
+    .accordion-body ol {
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .accordion-body strong {
+      color: var(--text-primary);
+    }
+
+    .formula-block {
+      background-color: var(--recessed);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      font-size: 1rem;
+      color: var(--text-hint);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      input, select, .btn-day, .status-badge, .gauge-marker, #deltaDollar { transition: none; }
-      .status-badge.pop { animation: none; }
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
     }
-
-    .disclosure-paragraph { font-size: 0.78rem; color: var(--muted); line-height: 1.4; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 16px; }
-    main { display: flex; flex-direction: column; gap: 16px; }
-    .intro { font-size: 0.88rem; color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
-    .content h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
-    .content h3 { font-size: 0.92rem; font-weight: 700; margin: 14px 0 6px; }
-    .content p, .content li { font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
-    .content p { margin-bottom: 10px; }
-    .content ul, .content ol { padding-left: 20px; margin-bottom: 10px; }
-    .content li { margin-bottom: 6px; }
-    .content strong { color: var(--text); }
-    .content a, .site-footer a { color: var(--accent); text-decoration: underline; }
-    .site-footer { font-size: 0.78rem; color: var(--muted); text-align: center; line-height: 1.5; padding-bottom: 8px; }
   </style>
 </head>
 <body>
-
-<div class="container">
-<main>
-  <section class="card" aria-labelledby="page-title">
-    <h1 id="page-title">ASIC-Inspired Offset Health Check</h1>
-    <div class="subtitle">
-      Inspired by <a href="https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-173mr-hidden-mortgage-offset-failures-costing-australians-millions-in-lost-interest-savings/" target="_blank" rel="noopener noreferrer">ASIC 26-173MR</a> and <a href="https://www.asic.gov.au/regulatory-resources/find-a-document/reports/rep-837-offsets-out-of-mind-banks-fall-short-on-mortgage-offset-account-promises/" target="_blank" rel="noopener noreferrer">Report 837</a>.
+  <div class="container">
+    <div class="privacy-badge" role="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      <span>Private — runs in your browser. Your numbers never leave your device.</span>
     </div>
-    <p class="intro">A mortgage offset account is a transaction account linked to your home loan. The bank subtracts its balance from your loan balance before it calculates interest. ASIC media release 26-173MR and Report 837 found that some banks did not open or link offset accounts as promised, so customers paid interest on the full loan balance. This free tool compares the interest your bank charged with the interest you should pay with your offset applied. All calculations run in your browser.</p>
 
-    <!-- ASIC Checklist -->
-    <div class="checklist-box">
-      <div class="checklist-title">ASIC Customer Check Checklist</div>
-      <label class="checklist-item">
-        <input type="checkbox" id="chk1" onchange="calculate()">
-        <span><strong>Check #1:</strong> Offset account has been opened and set up.</span>
-      </label>
-      <label class="checklist-item">
-        <input type="checkbox" id="chk2" onchange="calculate()">
-        <span><strong>Check #2:</strong> Offset account is linked to the correct home loan.</span>
-      </label>
-      <label class="checklist-item">
-        <input type="checkbox" id="chk3" checked disabled>
-        <span><strong>Check #3:</strong> Account is receiving expected interest benefit (Math Check below).</span>
-      </label>
+    <header class="page-header">
+      <h1 id="page-title">Mortgage Offset Health Check</h1>
+      <p class="lead">Check if your Australian home loan offset account is actually saving you interest — takes under 2 minutes.</p>
+    </header>
 
-      <!-- App Guidance Collapsible -->
-      <details class="app-guide">
-        <summary>Where to verify setup/linking in your banking app?</summary>
-        <div class="guide-content">
-          • <strong>CBA:</strong> NetBank / App &gt; Select Home Loan &gt; View Details &gt; "Linked Offset Account".<br>
-          • <strong>ANZ:</strong> ANZ App &gt; Select Loan &gt; Account Details &gt; "Linked Accounts".<br>
-          • <strong>Westpac:</strong> Westpac App &gt; Home Loan &gt; Features &amp; Benefits &gt; "Linked Offset".<br>
-          • <strong>NAB:</strong> NAB App &gt; Select Home Loan &gt; "Offset Account Details".<br>
-          • <strong>Macquarie:</strong> Macquarie App &gt; Home Loan &gt; "Connected Accounts".
+    <main>
+      <section class="card" aria-label="Offset check form">
+        <div class="form-top">
+          <span class="form-top-text">Enter one month's figures from your bank app.</span>
+          <button type="button" id="tryExampleBtn" class="btn-secondary">Try an example</button>
         </div>
-      </details>
-    </div>
 
-    <!-- Inputs -->
-    <div class="input-group">
-      <label for="loanBalance">Average Home Loan Balance</label>
-      <div class="input-wrapper">
-        <span class="prefix">$</span>
-        <input type="text" inputmode="decimal" id="loanBalance" value="600,000">
-      </div>
-    </div>
+        <form id="offsetForm" novalidate>
+          <div id="formErrorSummary" class="form-error-summary" role="alert" aria-live="assertive"></div>
 
-    <div class="input-group">
-      <label for="offsetBalance">Average Offset Account Balance</label>
-      <div class="input-wrapper">
-        <span class="prefix">$</span>
-        <input type="text" inputmode="decimal" id="offsetBalance" value="50,000">
-      </div>
-    </div>
-
-    <div class="input-group">
-      <label for="interestRate">Interest Rate (% p.a.)</label>
-      <div class="input-wrapper">
-        <span class="prefix" style="left:auto; right:12px">%</span>
-        <input type="text" inputmode="decimal" id="interestRate" value="6.25" class="no-prefix" style="padding-right: 28px;">
-      </div>
-    </div>
-
-    <div class="input-group">
-      <label>Statement Cycle Days</label>
-      <div class="day-buttons">
-        <button type="button" class="btn-day" aria-pressed="false" onclick="setDays(28, this)">28 Days</button>
-        <button type="button" class="btn-day" aria-pressed="false" onclick="setDays(30, this)">30 Days</button>
-        <button type="button" class="btn-day active" aria-pressed="true" onclick="setDays(31, this)">31 Days</button>
-      </div>
-    </div>
-
-    <!-- Math Controls (Tolerance, Year Basis, Mid-Cycle Active Days) -->
-    <details class="app-guide" style="margin-bottom: 14px;">
-      <summary>Advanced Calculation Knobs (Tolerance, Leap Year, Mid-Cycle Linking)</summary>
-      <div class="guide-content" style="background: #0f172a; display: flex; flex-direction: column; gap: 10px;">
-        <div class="grid-2">
-          <div>
-            <label for="toleranceBand">Tolerance Buffer</label>
-            <select id="toleranceBand" autocomplete="off" onchange="calculate()">
-              <option value="0.05">Strict (5%)</option>
-              <option value="0.15" selected>Standard (15%)</option>
-              <option value="0.25">Relaxed (25%)</option>
-            </select>
+          <div class="field">
+            <label for="loanBalance">Home loan balance</label>
+            <div class="hint" id="loanHint">Rough balance from last month is fine</div>
+            <div class="input-wrap">
+              <span class="affix affix-prefix" aria-hidden="true">$</span>
+              <input type="text" inputmode="decimal" id="loanBalance" class="has-prefix" placeholder="600,000" aria-describedby="loanHint loanError" autocomplete="off">
+            </div>
+            <div class="field-error" id="loanError"></div>
           </div>
-          <div>
-            <label for="yearBasis">Day-Count Basis</label>
-            <select id="yearBasis" autocomplete="off" onchange="calculate()">
-              <option value="365" selected>365 Days (Standard)</option>
-              <option value="366">366 Days (Leap Year)</option>
-            </select>
+
+          <div class="field">
+            <label for="offsetBalance">Offset balance</label>
+            <div class="hint" id="offsetHint">Rough balance from last month is fine</div>
+            <div class="input-wrap">
+              <span class="affix affix-prefix" aria-hidden="true">$</span>
+              <input type="text" inputmode="decimal" id="offsetBalance" class="has-prefix" placeholder="50,000" aria-describedby="offsetHint offsetError" autocomplete="off">
+            </div>
+            <div class="field-error" id="offsetError"></div>
+          </div>
+
+          <div class="field">
+            <label for="interestRate">Interest rate</label>
+            <div class="hint" id="rateHint">Annual home loan rate (% p.a.)</div>
+            <div class="input-wrap">
+              <input type="text" inputmode="decimal" id="interestRate" class="has-suffix" placeholder="6.25" aria-describedby="rateHint rateError" autocomplete="off">
+              <span class="affix affix-suffix" aria-hidden="true">%</span>
+            </div>
+            <div class="field-error" id="rateError"></div>
+          </div>
+
+          <div class="field">
+            <label for="statementMonth">Statement month</label>
+            <div class="hint" id="monthHint">Month shown on your interest charge</div>
+            <select id="statementMonth" aria-describedby="monthHint"></select>
+          </div>
+
+          <div class="field">
+            <label for="actualCharged">Interest charged</label>
+            <div class="hint" id="chargedHint">Interest amount debited from your home loan</div>
+            <div class="input-wrap">
+              <span class="affix affix-prefix" aria-hidden="true">$</span>
+              <input type="text" inputmode="decimal" id="actualCharged" class="has-prefix" placeholder="2,825" aria-describedby="chargedHint chargedError" autocomplete="off">
+            </div>
+            <div class="field-error" id="chargedError"></div>
+          </div>
+
+          <button type="submit" id="checkBtn" class="btn-primary">Check my offset</button>
+        </form>
+      </section>
+
+      <!-- Results Region -->
+      <section id="resultsSection" class="results-section" aria-live="polite" aria-label="Offset check result">
+        <div id="verdictCard" class="verdict-card" tabindex="-1">
+          <div id="verdictTag" class="verdict-tag"></div>
+          <h2 id="verdictHeadline" class="verdict-headline"></h2>
+          <p id="verdictSummary" class="verdict-summary"></p>
+          <p id="verdictNote" class="verdict-note" hidden></p>
+
+          <!-- See the math toggle -->
+          <details id="mathDetails" class="math-details">
+            <summary>
+              <span>See the math</span>
+              <svg class="chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="math-body">
+              <table class="math-table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Without offset</th>
+                    <td id="mathWithout">$0.00</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Expected with offset</th>
+                    <td id="mathExpected">$0.00</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">You were charged</th>
+                    <td id="mathCharged">$0.00</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Difference vs expected</th>
+                    <td id="mathDiff">$0.00 (0.0%)</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p id="mathMeta" class="math-meta"></p>
+            </div>
+          </details>
+
+          <!-- Mid-month linking adjuster (shown for Uncertain / Alert or when customised) -->
+          <div id="midMonthPanel" class="sub-panel">
+            <div class="sub-panel-title">Linked partway through the month?</div>
+            <p class="sub-panel-desc">Adjust how many days your offset was active in <span id="midMonthName"></span>.</p>
+            <div class="stepper-row">
+              <div class="stepper" role="group" aria-label="Days offset was active">
+                <button type="button" id="daysMinusBtn" class="stepper-btn" aria-label="Decrease active days">−</button>
+                <span id="activeDaysDisplay" class="stepper-value">30 days</span>
+                <button type="button" id="daysPlusBtn" class="stepper-btn" aria-label="Increase active days">+</button>
+              </div>
+              <button type="button" id="resetDaysBtn" class="btn-link-reset" hidden>Reset to full month</button>
+            </div>
+          </div>
+
+          <!-- Bank-app linking check (shown for Uncertain / Alert) -->
+          <div id="resultBankPanel" class="sub-panel">
+            <div class="sub-panel-title">Check linking in your bank app</div>
+            <p class="sub-panel-desc">Pick your bank to see where linked offset accounts appear.</p>
+            <div class="bank-pills" data-bank-selector="result" role="group" aria-label="Select your bank"></div>
+            <div class="bank-guide-box" id="resultBankGuide"></div>
           </div>
         </div>
-        <div>
-          <label for="activeDays">Days Offset Active in Cycle (Mid-Month Linking)</label>
-          <input type="number" id="activeDays" value="31" class="no-prefix" min="1" max="31" autocomplete="off">
+
+        <!-- 3-step Alert Action Card -->
+        <div id="actionCard" class="action-card">
+          <h3 class="action-heading">What to do next (3 steps)</h3>
+          <ol class="action-steps">
+            <li class="action-step">
+              <div class="step-header">
+                <span class="step-num" aria-hidden="true">1</span>
+                <div>
+                  <div class="step-title">Confirm linking in your bank app</div>
+                  <p class="step-body">Use the bank guide above to check whether your offset account is listed under your home loan.</p>
+                </div>
+              </div>
+            </li>
+
+            <li class="action-step">
+              <div class="step-header">
+                <span class="step-num" aria-hidden="true">2</span>
+                <div>
+                  <div class="step-title">Send a secure message to your bank</div>
+                  <p class="step-body">Choose the situation that best matches your account, then copy and send this message through your bank app.</p>
+                </div>
+              </div>
+
+              <label for="failureType" class="sr-only">What happened with your offset account?</label>
+              <select id="failureType" aria-label="What happened with your offset account?">
+                <option value="unlinked">Open, not linked to loan</option>
+                <option value="unopened">Requested, never opened</option>
+                <option value="late">Linked later than promised</option>
+              </select>
+
+              <div id="templateText" class="template-box"></div>
+              <button type="button" id="copyBtn" class="btn-copy">Copy message</button>
+              <span id="copyStatus" class="sr-only" role="status" aria-live="polite"></span>
+            </li>
+
+            <li class="action-step">
+              <div class="step-header">
+                <span class="step-num" aria-hidden="true">3</span>
+                <div>
+                  <div class="step-title">Escalate for free if unresolved in 30 days</div>
+                  <p class="step-body">If your bank does not fix the issue and refund overcharged interest within 30 days, lodge a free complaint with <a href="https://www.afca.org.au/" target="_blank" rel="noopener noreferrer">AFCA</a>. You can also read <a href="https://moneysmart.gov.au/home-loans/mortgage-offset-accounts" target="_blank" rel="noopener noreferrer">Moneysmart's offset guide</a>.</p>
+                </div>
+              </div>
+            </li>
+          </ol>
         </div>
-      </div>
-    </details>
+      </section>
 
-    <div class="input-group" style="margin-top: 8px;">
-      <label for="actualCharged">Actual Interest Charged (From Bank App)</label>
-      <div class="input-wrapper">
-        <span class="prefix">$</span>
-        <input type="text" inputmode="decimal" id="actualCharged" value="2,934.93">
-      </div>
-    </div>
+      <!-- 4 Below-the-Fold Accordions -->
+      <section class="accordions" aria-label="Help and information">
+        <details class="accordion">
+          <summary>
+            <span>How to check your offset in your bank app</span>
+            <svg class="chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="accordion-body">
+            <p>Select your bank to see where linked offset accounts appear:</p>
+            <div class="bank-pills" data-bank-selector="accordion" role="group" aria-label="Select your bank"></div>
+            <div class="bank-guide-box" id="accordionBankGuide"></div>
+            <p>Confirm your offset account is listed and connected to the right home loan, especially if you recently refinanced, split your loan, or fixed part of it.</p>
+          </div>
+        </details>
 
-    <!-- Status Region -->
-    <div id="statusBadge" class="status-badge info" aria-live="polite">
-      <div id="badgeTitle" class="badge-title">CHECKLIST PENDING</div>
-      <div id="badgeDesc" class="badge-desc">Complete checks #1 &amp; #2 above to run full audit.</div>
-    </div>
+        <details class="accordion">
+          <summary>
+            <span>How we calculate your expected interest</span>
+            <svg class="chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="accordion-body">
+            <p>Australian lenders calculate home loan interest daily and charge it monthly. We estimate two figures for your chosen statement month, automatically using the exact number of days in that month (28, 29, 30 or 31) and 365 days per year (366 in a leap year):</p>
+            <div class="formula-block">
+              <div><strong>Without offset:</strong> Loan balance × (Rate ÷ 100) × (Month days ÷ Year days)</div>
+              <div><strong>With offset:</strong> (Loan balance − Offset balance) × (Rate ÷ 100) × (Month days ÷ Year days)</div>
+            </div>
+            <p>Because balances move during the month, we allow a 15% buffer around your expected monthly offset saving before flagging a problem. If your offset was linked partway through the month, you can adjust the active days inside the result card.</p>
+          </div>
+        </details>
 
-    <div class="gauge" aria-hidden="true">
-      <div class="gauge-track"><div class="gauge-marker" id="gaugeMarker"></div></div>
-      <div class="gauge-labels"><span>Expected with offset</span><span>Without offset</span></div>
-    </div>
+        <details class="accordion">
+          <summary>
+            <span>Why check your offset? (ASIC findings)</span>
+            <svg class="chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="accordion-body">
+            <p>In <a href="https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-173mr-hidden-mortgage-offset-failures-costing-australians-millions-in-lost-interest-savings/" target="_blank" rel="noopener noreferrer">ASIC Media Release 26-173MR</a> and <a href="https://www.asic.gov.au/regulatory-resources/find-a-document/reports/rep-837-offsets-out-of-mind-banks-fall-short-on-mortgage-offset-account-promises/" target="_blank" rel="noopener noreferrer">Report 837</a>, ASIC found banks had failed to open or link thousands of offset accounts as promised — costing Australians millions in lost interest savings.</p>
+            <p>If this tool shows an alert:</p>
+            <ol>
+              <li>Check your banking app to see if the offset is linked to your loan.</li>
+              <li>Send your bank a secure message asking them to check linking, recalculate interest, and refund any overcharge.</li>
+              <li>If unresolved after 30 days, lodge a free complaint with <a href="https://www.afca.org.au/" target="_blank" rel="noopener noreferrer">AFCA</a>.</li>
+            </ol>
+          </div>
+        </details>
 
-    <table class="results-table">
-      <tr>
-        <td>Expected Interest (With Offset):</td>
-        <td class="val" id="expOffset">$0.00</td>
-      </tr>
-      <tr>
-        <td>Expected Interest (Without Offset):</td>
-        <td class="val" id="expFull">$0.00</td>
-      </tr>
-      <tr>
-        <td>Variance ($ Delta vs Expected Offset):</td>
-        <td class="val" id="deltaDollar">$0.00</td>
-      </tr>
-      <tr>
-        <td>Variance (% Delta):</td>
-        <td class="val" id="deltaPercent">0.0%</td>
-      </tr>
-      <tr>
-        <td>Estimated Monthly Savings:</td>
-        <td class="val" id="savedAmount" style="color: var(--success);">$0.00</td>
-      </tr>
-    </table>
+        <details class="accordion">
+          <summary>
+            <span>Privacy &amp; frequently asked questions</span>
+            <svg class="chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="accordion-body">
+            <h3>Is my financial data sent anywhere?</h3>
+            <p>No. All calculations happen right here in your browser. Nothing you type is sent or saved. The site uses Google Analytics for anonymous page-visit counts only.</p>
 
-    <!-- Action / Complaint Box on ALERT -->
-    <div id="actionBox" class="action-box" aria-live="polite">
-      <div class="action-title">Potential Failure Detected — Take Action</div>
-      <p style="margin-bottom: 8px;">Select failure scenario identified in ASIC REP 837:</p>
-      <select id="failureType" onchange="updateMessageTemplate()">
-        <option value="unlinked">55% Case: Account opened but not linked to loan</option>
-        <option value="unopened">22% Case: Account requested but never opened</option>
-        <option value="late">14% Case: Account linked outside communicated timeframe</option>
-      </select>
-      
-      <div class="template-area" id="templateText"></div>
-      <button type="button" class="btn-copy" onclick="copyTemplate()">Copy Message to Clipboard</button>
+            <h3>What if my balances changed during the month?</h3>
+            <p>Use rough average balances for the month. Small swings are covered by our 15% buffer. Big deposits or withdrawals can cause an "Unclear" result — if that happens, check your bank app directly.</p>
 
-      <div class="resources">
-        <strong>Next Steps:</strong> Submit via your bank's secure message app. If unresolved within 30 days, lodge a free dispute with <a href="https://www.afca.org.au/" target="_blank" rel="noopener noreferrer">AFCA</a> or review <a href="https://moneysmart.gov.au/home-loans/mortgage-offset-accounts" target="_blank" rel="noopener noreferrer">Moneysmart Guidance</a>.
-      </div>
-    </div>
+            <h3>What if I have multiple offset accounts?</h3>
+            <p>Add their balances together and enter the total as your offset balance.</p>
 
-    <div class="disclosure-paragraph">
-      <strong>Note &amp; Limitations:</strong> This audit uses single-month average snapshot estimates. Exact daily bank calculations may vary due to mid-cycle balance changes, multiple linked offset accounts, non-standard statement cut-off dates, or leap-year day counts ($365$ vs $366$). This tool runs 100% locally in your browser. Anonymous usage metrics are tracked via Google Analytics for performance logging.
-  </section>
+            <h3>What if my bank charges interest on a non-calendar cycle?</h3>
+            <p>Choose the month that matches the number of days in your statement cycle (28, 29, 30 or 31 days).</p>
+          </div>
+        </details>
+      </section>
+    </main>
 
-  <section class="card content" aria-labelledby="how-it-works">
-    <h2 id="how-it-works">How this offset check works</h2>
-    <p>The tool uses the daily interest method that Australian lenders use. It calculates two figures for your statement cycle:</p>
-    <ul>
-      <li><strong>Expected interest with offset:</strong> (loan balance minus offset balance) × interest rate ÷ 365 × cycle days.</li>
-      <li><strong>Expected interest without offset:</strong> loan balance × interest rate ÷ 365 × cycle days.</li>
-    </ul>
-    <p>The tool then compares the interest your bank charged with both figures. A tolerance buffer allows for small differences from daily balance changes. You can change the buffer, the day-count basis and the days the offset was active under Advanced Calculation Knobs.</p>
-  </section>
+    <footer class="site-footer">
+      <p><strong>General information only — not financial advice.</strong> Estimates use single-month snapshots and may differ slightly from daily bank calculations. Always confirm offset linking directly with your lender.</p>
+      <p>Built by <a href="https://arthurku.com" rel="author">Arthur Ku</a>. Last updated <time datetime="2026-12-12">12 December 2026</time>.</p>
+    </footer>
+  </div>
 
-  <section class="card content" aria-labelledby="verify-linked">
-    <h2 id="verify-linked">How to verify your offset account is linked</h2>
-    <ol>
-      <li>Open your banking app or internet banking and select your home loan.</li>
-      <li>Find the linked or connected accounts section. The guide under the checklist above gives the path for CBA, ANZ, Westpac, NAB and Macquarie.</li>
-      <li>Confirm that your offset account appears there and is linked to the correct loan. Then tick checks #1 and #2.</li>
-      <li>Find the interest charged for one statement cycle. Enter it with your average loan balance, average offset balance, interest rate and cycle days.</li>
-    </ol>
-  </section>
+  <script>
+    (function () {
+      'use strict';
 
-  <section class="card content" aria-labelledby="results">
-    <h2 id="results">Understanding your results</h2>
-    <ul>
-      <li><strong>SAFE: Offset Applied.</strong> The interest charged is within the tolerance of the expected interest with offset. If the offset saving is smaller than the tolerance, the tool cannot rule out a linking failure.</li>
-      <li><strong>ALERT: Offset Likely Failed.</strong> The interest charged is close to the interest on the full loan balance. Your offset is probably not reducing your interest.</li>
-      <li><strong>UNCERTAIN / PARTIAL.</strong> The interest charged is between the two estimates. This usually means that your balances changed during the cycle, or that the offset was linked partway through.</li>
-      <li><strong>LOWER THAN EXPECTED.</strong> The interest charged is below the expected interest with offset. Check your balances, rate, cycle days and active days.</li>
-    </ul>
-  </section>
+      const BANKS = [
+        {
+          id: 'cba',
+          name: 'CBA',
+          steps: 'Open the <strong>CommBank app</strong> or NetBank → tap your <strong>Home Loan</strong> → <strong>View Details</strong> → check <strong>Linked Offset Account</strong>.'
+        },
+        {
+          id: 'anz',
+          name: 'ANZ',
+          steps: 'Open the <strong>ANZ app</strong> → tap your <strong>Home Loan</strong> → <strong>Account Details</strong> → check <strong>Linked Accounts</strong>.'
+        },
+        {
+          id: 'westpac',
+          name: 'Westpac',
+          steps: 'Open the <strong>Westpac app</strong> → tap your <strong>Home Loan</strong> → <strong>Features &amp; Benefits</strong> → check <strong>Linked Offset</strong>.'
+        },
+        {
+          id: 'nab',
+          name: 'NAB',
+          steps: 'Open the <strong>NAB app</strong> → tap your <strong>Home Loan</strong> → check <strong>Offset Account Details</strong>.'
+        },
+        {
+          id: 'macquarie',
+          name: 'Macquarie',
+          steps: 'Open the <strong>Macquarie app</strong> → tap your <strong>Home Loan</strong> → check <strong>Connected Accounts</strong>.'
+        },
+        {
+          id: 'other',
+          name: 'Other bank',
+          steps: 'Open your banking app or internet banking → select your <strong>Home Loan</strong> → look for <strong>Account Details</strong>, <strong>Linked Accounts</strong> or <strong>Offset</strong>. If it isn\'t shown, message your bank to confirm.'
+        }
+      ];
 
-  <section class="card content" aria-labelledby="failed">
-    <h2 id="failed">What to do if your offset account failed</h2>
-    <ol>
-      <li>In the action box that appears with an alert, select the failure scenario. Then copy the message.</li>
-      <li>Send the message through your bank's secure messaging. Ask the bank to confirm the linking status, recalculate your interest and refund any overcharge.</li>
-      <li>If the bank does not resolve your complaint within 30 days, lodge a free complaint with <a href="https://www.afca.org.au/" target="_blank" rel="noopener noreferrer">AFCA</a>.</li>
-    </ol>
-    <p>For more about how offset accounts work, read the <a href="https://moneysmart.gov.au/home-loans/mortgage-offset-accounts" target="_blank" rel="noopener noreferrer">Moneysmart guide to offset accounts</a>.</p>
-  </section>
+      const MONTH_NAMES = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
 
-  <section class="card content" aria-labelledby="faq">
-    <h2 id="faq">Frequently asked questions</h2>
-    <h3>How do I check if my offset account is linked?</h3>
-    <p>Open your banking app, select your home loan and look for the linked or connected accounts section. Your offset account should appear there. To confirm that the offset reduces your interest, enter the figures for one statement cycle into this tool and compare the interest charged with the expected interest.</p>
-    <h3>Why is my mortgage interest higher than expected with an offset account?</h3>
-    <p>Your offset account may not be linked to your loan, may never have been opened, or may have been linked late. Interest can also differ when your loan or offset balance changes during the cycle, because banks calculate interest on daily balances. Use average balances for the cycle. If the offset was linked partway through the cycle, set the days it was active under Advanced Calculation Knobs.</p>
-    <h3>What should I do if my offset account failed?</h3>
-    <p>Send your bank a secure message. Ask it to confirm the linking status, recalculate your interest and refund any overcharge. When the tool shows an alert, it creates a message that you can copy. If the bank does not resolve your complaint within 30 days, lodge a free complaint with the Australian Financial Complaints Authority (<a href="https://www.afca.org.au/" target="_blank" rel="noopener noreferrer">AFCA</a>).</p>
-    <h3>Is my financial data sent anywhere?</h3>
-    <p>No. All calculations run in your browser, and the tool does not send or store the figures you enter. The site uses Google Analytics to collect anonymous usage metrics.</p>
-  </section>
+      const BUFFER_RATIO = 0.15;
 
-  <section class="card content" aria-labelledby="disclaimer">
-    <h2 id="disclaimer">Important notice and disclaimer</h2>
-    <p><strong>No financial advice.</strong> This tool gives general calculations for audit purposes only. It does not consider your personal financial situation, objectives or needs.</p>
-    <p><strong>Check your results yourself.</strong> Results depend on the data you enter. You are responsible for your own checks, and for confirming the linking status with your bank or lender.</p>
-    <p><strong>Get professional advice.</strong> Before you act on your home loan or offset accounts, talk to a licensed financial adviser, mortgage broker or credit professional.</p>
-  </section>
-</main>
+      const state = {
+        months: [],
+        selectedMonthIndex: 0,
+        activeDays: 30,
+        activeDaysCustomised: false,
+        selectedBank: 'cba',
+        hasChecked: false,
+        lastResult: null,
+        copyTimer: null
+      };
 
-<footer class="site-footer">
-  <p>Built by <a href="https://arthurku.com" rel="author">Arthur Ku</a>. Last updated <time datetime="2026-10-17">17 October 2026</time>.</p>
-</footer>
-</div>
+      // DOM elements
+      const form = document.getElementById('offsetForm');
+      const tryExampleBtn = document.getElementById('tryExampleBtn');
+      const formErrorSummary = document.getElementById('formErrorSummary');
 
-<script>
-  let selectedDays = 31;
+      const loanInput = document.getElementById('loanBalance');
+      const offsetInput = document.getElementById('offsetBalance');
+      const rateInput = document.getElementById('interestRate');
+      const monthSelect = document.getElementById('statementMonth');
+      const chargedInput = document.getElementById('actualCharged');
 
-  function setDays(days, btn) {
-    selectedDays = days;
-    document.querySelectorAll('.btn-day').forEach(b => {
-      b.classList.remove('active');
-      b.setAttribute('aria-pressed', 'false');
-    });
-    btn.classList.add('active');
-    btn.setAttribute('aria-pressed', 'true');
-    
-    // Sync active days input if user hasn't custom modified it
-    const activeDaysInput = document.getElementById('activeDays');
-    if (activeDaysInput) {
-      activeDaysInput.value = days;
-      activeDaysInput.max = days;
-    }
+      const resultsSection = document.getElementById('resultsSection');
+      const verdictCard = document.getElementById('verdictCard');
+      const verdictTag = document.getElementById('verdictTag');
+      const verdictHeadline = document.getElementById('verdictHeadline');
+      const verdictSummary = document.getElementById('verdictSummary');
+      const verdictNote = document.getElementById('verdictNote');
 
-    calculate();
-  }
+      const mathWithout = document.getElementById('mathWithout');
+      const mathExpected = document.getElementById('mathExpected');
+      const mathCharged = document.getElementById('mathCharged');
+      const mathDiff = document.getElementById('mathDiff');
+      const mathMeta = document.getElementById('mathMeta');
 
-  function formatAUD(num) {
-    return new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' }).format(num);
-  }
+      const midMonthPanel = document.getElementById('midMonthPanel');
+      const midMonthName = document.getElementById('midMonthName');
+      const daysMinusBtn = document.getElementById('daysMinusBtn');
+      const daysPlusBtn = document.getElementById('daysPlusBtn');
+      const activeDaysDisplay = document.getElementById('activeDaysDisplay');
+      const resetDaysBtn = document.getElementById('resetDaysBtn');
 
-  function parseFormattedNumber(val) {
-    if (!val) return 0;
-    return parseFloat(val.toString().replace(/,/g, '')) || 0;
-  }
+      const resultBankPanel = document.getElementById('resultBankPanel');
+      const resultBankGuide = document.getElementById('resultBankGuide');
+      const accordionBankGuide = document.getElementById('accordionBankGuide');
 
-  function formatInputOnBlur(input) {
-    let raw = input.value.replace(/,/g, '');
-    if (raw === '' || isNaN(raw)) return;
-    let parts = raw.split('.');
-    parts[0] = Number(parts[0]).toLocaleString('en-AU');
-    input.value = parts.join('.');
-  }
+      const actionCard = document.getElementById('actionCard');
+      const failureTypeSelect = document.getElementById('failureType');
+      const templateText = document.getElementById('templateText');
+      const copyBtn = document.getElementById('copyBtn');
+      const copyStatus = document.getElementById('copyStatus');
 
-  function updateMessageTemplate() {
-    const failureType = document.getElementById('failureType').value;
-    const loan = document.getElementById('loanBalance').value;
-    const offset = document.getElementById('offsetBalance').value;
-    const actual = document.getElementById('actualCharged').value;
-    const expected = document.getElementById('expOffset').innerText;
-    
-    let reason = "it appears my offset account is opened but not actively linked to my home loan.";
-    if (failureType === 'unopened') reason = "my requested offset account was never properly established.";
-    if (failureType === 'late') reason = "my offset account linking was delayed outside the communicated timeframe.";
+      function isLeapYear(year) {
+        return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+      }
 
-    const text = `Dear Customer Support,\n\nI am requesting an urgent audit of my home loan interest charged for the recent billing period (${selectedDays} days).\n\nBased on my calculations (${loan} loan balance, ${offset} offset balance), my charged interest was ${actual}, whereas expected interest with offset applied is ${expected}.\n\nAs highlighted in ASIC Media Release 26-173MR, ${reason}\n\nPlease confirm: 1) Correct offset linking status, 2) Recalculation of interest charged, and 3) Remediation/refund of overcharged interest if applicable.\n\nThank you.`;
+      function daysInMonth(year, monthIndex) {
+        return new Date(year, monthIndex + 1, 0).getDate();
+      }
 
-    document.getElementById('templateText').innerText = text;
-  }
+      function buildMonths() {
+        const now = new Date();
+        // Default to last month, plus 17 earlier months (18 total)
+        const list = [];
+        for (let offset = 1; offset <= 18; offset++) {
+          const d = new Date(now.getFullYear(), now.getMonth() - offset, 1);
+          const year = d.getFullYear();
+          const month = d.getMonth();
+          const cycleDays = daysInMonth(year, month);
+          const yearDays = isLeapYear(year) ? 366 : 365;
+          const label = `${MONTH_NAMES[month]} ${year}`;
+          list.push({ year, month, cycleDays, yearDays, label });
+        }
+        state.months = list;
+        state.selectedMonthIndex = 0;
+        state.activeDays = list[0].cycleDays;
 
-  function copyTemplate() {
-    const text = document.getElementById('templateText').innerText;
-    navigator.clipboard.writeText(text).then(() => {
-      alert("Message copied to clipboard!");
-    });
-  }
+        monthSelect.innerHTML = '';
+        list.forEach((m, idx) => {
+          const opt = document.createElement('option');
+          opt.value = String(idx);
+          opt.textContent = `${m.label} (${m.cycleDays} days)`;
+          monthSelect.appendChild(opt);
+        });
+        monthSelect.value = '0';
+      }
 
-  let lastStatus = null;
+      function getSelectedMonth() {
+        return state.months[state.selectedMonthIndex] || state.months[0];
+      }
 
-  function readActiveDays(commit) {
-    const el = document.getElementById('activeDays');
-    const raw = el.value.trim();
-    const n = parseInt(raw, 10);
-    const clamped = Number.isFinite(n) ? Math.min(selectedDays, Math.max(1, n)) : selectedDays;
-    if ((raw !== '' || commit) && String(clamped) !== raw) el.value = clamped;
-    return clamped;
-  }
+      function formatAUD(num) {
+        return new Intl.NumberFormat('en-AU', {
+          style: 'currency',
+          currency: 'AUD',
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }).format(num);
+      }
 
-  function setStatus(key, kind, icon, title, desc) {
-    const badge = document.getElementById('statusBadge');
-    const popping = badge.classList.contains('pop');
-    badge.className = 'status-badge ' + kind + (popping ? ' pop' : '');
-    if (lastStatus !== null && lastStatus !== key) {
-      badge.classList.remove('pop');
-      void badge.offsetWidth;
-      badge.classList.add('pop');
-    }
-    lastStatus = key;
-    document.getElementById('badgeTitle').innerHTML = icon + ' ' + title;
-    document.getElementById('badgeDesc').innerText = desc;
-  }
+      function formatWholeAUD(num) {
+        return new Intl.NumberFormat('en-AU', {
+          style: 'currency',
+          currency: 'AUD',
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 0
+        }).format(Math.round(num));
+      }
 
-  const ICON = {
-    info: '<span role="img" aria-label="Blue info indicator">ℹ️</span>',
-    warn: '<span role="img" aria-label="Yellow warning indicator">⚠️</span>',
-    partial: '<span role="img" aria-label="Yellow warning indicator">🟡</span>',
-    safe: '<span role="img" aria-label="Green safe indicator">🟢</span>',
-    alert: '<span role="img" aria-label="Red alert indicator">🔴</span>'
-  };
+      function parseNumber(raw) {
+        if (typeof raw !== 'string') return NaN;
+        const cleaned = raw.replace(/[$,\s%]/g, '');
+        if (cleaned === '') return NaN;
+        const n = Number(cleaned);
+        return Number.isFinite(n) ? n : NaN;
+      }
 
-  function calculate() {
-    const chk1 = document.getElementById('chk1').checked;
-    const chk2 = document.getElementById('chk2').checked;
+      function formatInputOnBlur(input) {
+        const cleaned = input.value.replace(/[$,\s]/g, '');
+        if (cleaned === '') return;
+        const n = Number(cleaned);
+        if (!Number.isFinite(n)) return;
+        const parts = cleaned.split('.');
+        const intPart = Number(parts[0]).toLocaleString('en-AU');
+        input.value = parts.length > 1 ? `${intPart}.${parts[1]}` : intPart;
+      }
 
-    const loan = parseFormattedNumber(document.getElementById('loanBalance').value);
-    const offset = parseFormattedNumber(document.getElementById('offsetBalance').value);
-    const rate = parseFormattedNumber(document.getElementById('interestRate').value) / 100;
-    const actual = parseFormattedNumber(document.getElementById('actualCharged').value);
+      function renderBankSelectors() {
+        document.querySelectorAll('[data-bank-selector]').forEach(container => {
+          container.innerHTML = '';
+          BANKS.forEach(bank => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'bank-pill';
+            btn.textContent = bank.name;
+            btn.dataset.bankId = bank.id;
+            btn.setAttribute('aria-pressed', String(bank.id === state.selectedBank));
+            btn.addEventListener('click', () => {
+              selectBank(bank.id);
+            });
+            container.appendChild(btn);
+          });
+        });
+        updateBankGuides();
+      }
 
-    const toleranceRatio = parseFloat(document.getElementById('toleranceBand').value) || 0.15;
-    const yearBasis = parseInt(document.getElementById('yearBasis').value, 10) || 365;
-    const activeDays = readActiveDays(false);
+      function selectBank(bankId) {
+        state.selectedBank = bankId;
+        document.querySelectorAll('.bank-pill').forEach(btn => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.bankId === bankId));
+        });
+        updateBankGuides();
+      }
 
-    // Mid-cycle / late linking formula:
-    // Interest = Loan interest for full period minus offset savings for active days
-    const dailyFullInterest = loan * (rate / yearBasis);
-    const dailyOffsetSavings = offset * (rate / yearBasis);
-    const expectedWithOffset = Math.max(0, (dailyFullInterest * selectedDays) - (dailyOffsetSavings * activeDays));
-    const expectedFull = dailyFullInterest * selectedDays;
-    const potentialSavings = expectedFull - expectedWithOffset;
-    const dynamicTolerance = Math.max(15, expectedWithOffset * 0.02, potentialSavings * toleranceRatio);
-    const hasActual = actual > 0;
+      function updateBankGuides() {
+        const bank = BANKS.find(b => b.id === state.selectedBank) || BANKS[0];
+        resultBankGuide.innerHTML = bank.steps;
+        accordionBankGuide.innerHTML = bank.steps;
+      }
 
-    document.getElementById('expOffset').innerText = formatAUD(expectedWithOffset);
-    document.getElementById('expFull').innerText = formatAUD(expectedFull);
+      function setFieldError(input, errorId, message) {
+        const errEl = document.getElementById(errorId);
+        if (message) {
+          input.setAttribute('aria-invalid', 'true');
+          errEl.textContent = message;
+          errEl.classList.add('visible');
+        } else {
+          input.removeAttribute('aria-invalid');
+          errEl.textContent = '';
+          errEl.classList.remove('visible');
+        }
+      }
 
-    const delta = actual - expectedWithOffset;
-    const pctDelta = expectedWithOffset > 0 ? (delta / expectedWithOffset) * 100 : 0;
-    const deltaEl = document.getElementById('deltaDollar');
+      function clearAllErrors() {
+        setFieldError(loanInput, 'loanError', '');
+        setFieldError(offsetInput, 'offsetError', '');
+        setFieldError(rateInput, 'rateError', '');
+        setFieldError(chargedInput, 'chargedError', '');
+        formErrorSummary.textContent = '';
+        formErrorSummary.classList.remove('visible');
+      }
 
-    deltaEl.innerText = hasActual ? (delta > 0 ? '+' : '') + formatAUD(delta) : '—';
-    deltaEl.className = 'val' + (hasActual ? (delta > dynamicTolerance ? ' delta-bad' : ' delta-ok') : '');
-    document.getElementById('deltaPercent').innerText = hasActual ? (pctDelta > 0 ? '+' : '') + pctDelta.toFixed(1) + '%' : '—';
+      function validateInputs() {
+        clearAllErrors();
+        const loan = parseNumber(loanInput.value);
+        const offset = parseNumber(offsetInput.value);
+        const rate = parseNumber(rateInput.value);
+        const charged = parseNumber(chargedInput.value);
 
-    const marker = document.getElementById('gaugeMarker');
-    if (hasActual && potentialSavings > 0) {
-      const pos = Math.min(1, Math.max(0, (actual - expectedWithOffset) / potentialSavings));
-      marker.style.transform = 'translateX(' + (pos * 100).toFixed(2) + '%)';
-      marker.style.opacity = '1';
-    } else {
-      marker.style.opacity = '0';
-    }
+        const errors = [];
 
-    const savedEl = document.getElementById('savedAmount');
-    const actionBox = document.getElementById('actionBox');
-    actionBox.style.display = 'none';
+        if (!Number.isFinite(loan) || loan <= 0) {
+          setFieldError(loanInput, 'loanError', 'Enter your home loan balance (above $0).');
+          errors.push({ input: loanInput, msg: 'home loan balance' });
+        }
 
-    // 1. Cold load / Pending state when checklist isn't confirmed
-    if (!chk1 || !chk2) {
-      setStatus('checklist', 'info', ICON.info, 'CHECKLIST PENDING', 'Complete checks #1 & #2 above to confirm account setup and linking.');
-      savedEl.innerText = formatAUD(potentialSavings);
-      return;
-    }
+        if (!Number.isFinite(offset) || offset <= 0) {
+          setFieldError(offsetInput, 'offsetError', 'Enter your offset balance (above $0).');
+          errors.push({ input: offsetInput, msg: 'offset balance' });
+        }
 
-    if (offset <= 0) {
-      setStatus('no-offset', 'warning', ICON.warn, 'NO OFFSET ENTERED', 'Enter an offset balance above zero to check linking status.');
-      savedEl.innerText = formatAUD(0);
-      return;
-    }
+        if (!Number.isFinite(rate) || rate <= 0 || rate > 30) {
+          setFieldError(rateInput, 'rateError', 'Enter your annual interest rate (for example, 6.25).');
+          errors.push({ input: rateInput, msg: 'interest rate' });
+        }
 
-    if (!hasActual) {
-      setStatus('no-actual', 'info', ICON.info, 'ENTER YOUR CHARGED INTEREST', 'Enter the interest your bank charged this cycle to run the check.');
-      savedEl.innerText = formatAUD(potentialSavings);
-      return;
-    }
+        if (!Number.isFinite(charged) || charged < 0) {
+          setFieldError(chargedInput, 'chargedError', 'Enter the interest amount your bank charged.');
+          errors.push({ input: chargedInput, msg: 'interest charged' });
+        }
 
-    const diffOffset = Math.abs(actual - expectedWithOffset);
-    const diffFull = Math.abs(actual - expectedFull);
+        if (errors.length > 0) {
+          formErrorSummary.textContent = `Please check: ${errors.map(e => e.msg).join(', ')}.`;
+          formErrorSummary.classList.add('visible');
+          errors[0].input.focus();
+          return null;
+        }
 
-    if (diffOffset <= dynamicTolerance) {
-      setStatus('safe', 'safe', ICON.safe, 'SAFE: Offset Applied', potentialSavings > dynamicTolerance
-        ? 'Your interest charged matches expected offset calculations.'
-        : 'Charged interest matches, but the offset saving is within the tolerance band, so a linking failure can\'t be ruled out.');
-      savedEl.innerText = formatAUD(Math.max(0, expectedFull - actual));
-    } else if (actual < expectedWithOffset - dynamicTolerance) {
-      setStatus('under', 'warning', ICON.warn, 'LOWER THAN EXPECTED', 'Charged less than expected. Check your inputs: balances, rate, cycle days and active days.');
-      savedEl.innerText = formatAUD(potentialSavings);
-    } else if (diffFull <= dynamicTolerance || actual >= expectedFull - Math.max(5, potentialSavings * 0.2)) {
-      setStatus('alert', 'danger', ICON.alert, 'ALERT: Offset Likely Failed', 'Interest charged reflects full loan balance without offset savings!');
-      savedEl.innerText = '$0.00 (Overcharged)';
-      actionBox.style.display = 'block';
-      updateMessageTemplate();
-    } else {
-      setStatus('partial', 'warning', ICON.partial, 'UNCERTAIN / PARTIAL', 'Interest differs from static balance estimates (likely daily balance shifts).');
-      savedEl.innerText = formatAUD(Math.max(0, expectedFull - actual));
-    }
-  }
+        return { loan, offset, rate, charged };
+      }
 
-  document.getElementById('statusBadge').addEventListener('animationend', e => e.currentTarget.classList.remove('pop'));
-  document.getElementById('activeDays').addEventListener('blur', () => {
-    readActiveDays(true);
-    calculate();
-  });
+      function computeResult(values, monthInfo, activeDays) {
+        const { loan, offset, rate, charged } = values;
+        const { cycleDays, yearDays } = monthInfo;
+        const clampedActive = Math.min(cycleDays, Math.max(1, activeDays));
+        const netLoan = Math.max(0, loan - offset);
 
-  const monetaryInputs = ['loanBalance', 'offsetBalance', 'actualCharged'];
-  
-  document.querySelectorAll('input').forEach(input => {
-    input.addEventListener('input', calculate);
-    if (monetaryInputs.includes(input.id)) {
-      input.addEventListener('blur', () => {
-        formatInputOnBlur(input);
-        calculate();
+        const expectedWithoutOffset = loan * (rate / 100) * (cycleDays / yearDays);
+        const expectedWithOffset = clampedActive < cycleDays
+          ? ((loan * (cycleDays - clampedActive)) + (netLoan * clampedActive)) * (rate / 100) / yearDays
+          : netLoan * (rate / 100) * (cycleDays / yearDays);
+
+        const expectedSaving = Math.max(0, expectedWithoutOffset - expectedWithOffset);
+        const buffer = expectedSaving * BUFFER_RATIO;
+
+        let verdict;
+        if (charged <= expectedWithOffset + buffer && charged >= expectedWithOffset - buffer) {
+          verdict = 'safe';
+        } else if (charged < expectedWithOffset - buffer) {
+          verdict = 'lower';
+        } else if (charged >= expectedWithoutOffset - buffer) {
+          verdict = 'alert';
+        } else {
+          verdict = 'uncertain';
+        }
+
+        const diff = charged - expectedWithOffset;
+        const pctDiff = expectedWithOffset > 0 ? (diff / expectedWithOffset) * 100 : 0;
+        const actualSaving = Math.max(0, expectedWithoutOffset - charged);
+        const estimatedOvercharge = Math.max(0, charged - expectedWithOffset);
+
+        return {
+          ...values,
+          monthInfo,
+          activeDays: clampedActive,
+          expectedWithoutOffset,
+          expectedWithOffset,
+          expectedSaving,
+          buffer,
+          verdict,
+          diff,
+          pctDiff,
+          actualSaving,
+          estimatedOvercharge
+        };
+      }
+
+      function updateMessageTemplate(res) {
+        const failureType = failureTypeSelect.value;
+        const { loan, offset, charged, expectedWithOffset, monthInfo, activeDays } = res;
+
+        let reason = 'it appears my offset account is open but not linked to my home loan.';
+        if (failureType === 'unopened') {
+          reason = 'my requested offset account was never opened.';
+        } else if (failureType === 'late') {
+          reason = 'my offset account was linked later than the promised timeframe.';
+        }
+
+        const daysNote = activeDays < monthInfo.cycleDays
+          ? `${monthInfo.label} (${activeDays} of ${monthInfo.cycleDays} days active)`
+          : `${monthInfo.label} (${monthInfo.cycleDays} days)`;
+
+        const text =
+`Dear Customer Support,
+
+I am requesting a review of the home loan interest charged for ${daysNote}.
+
+Based on a home loan balance of ${formatAUD(loan)} and an offset balance of ${formatAUD(offset)}, I was charged ${formatAUD(charged)}, compared to an expected charge of ${formatAUD(expectedWithOffset)} with my offset applied.
+
+In line with ASIC Media Release 26-173MR, ${reason}
+
+Please confirm:
+1. That my offset account is properly linked to my home loan
+2. A recalculation of my interest for this period (and any earlier affected months)
+3. A refund of any overcharged interest
+
+Thank you.`;
+
+        templateText.textContent = text;
+      }
+
+      function renderResult(res, shouldFocus) {
+        state.lastResult = res;
+        resultsSection.classList.add('visible');
+
+        verdictCard.className = `verdict-card ${res.verdict}`;
+        verdictNote.hidden = true;
+        verdictNote.textContent = '';
+
+        const monthLabel = res.monthInfo.label;
+
+        if (res.verdict === 'safe') {
+          verdictTag.textContent = '✓ Looks good';
+          verdictHeadline.textContent = 'Your offset looks like it\'s working';
+          verdictSummary.innerHTML = `You saved about <strong>${formatWholeAUD(res.actualSaving)}</strong> in ${monthLabel}.`;
+          if (res.activeDays < res.monthInfo.cycleDays) {
+            verdictNote.hidden = false;
+            verdictNote.textContent = `Based on ${res.activeDays} of ${res.monthInfo.cycleDays} days active in ${monthLabel}.`;
+          }
+        } else if (res.verdict === 'lower') {
+          verdictTag.textContent = 'i Lower than expected';
+          verdictHeadline.textContent = 'You were charged less than expected';
+          verdictSummary.innerHTML = `Your interest was about <strong>${formatWholeAUD(Math.abs(res.diff))}</strong> lower than expected in ${monthLabel}. Double-check your loan balance, offset balance, interest rate, or statement month.`;
+        } else if (res.verdict === 'uncertain') {
+          verdictTag.textContent = '! Needs a quick check';
+          verdictHeadline.textContent = 'Unclear — check your bank app';
+          verdictSummary.innerHTML = `You were charged about <strong>${formatWholeAUD(res.estimatedOvercharge)}</strong> more than expected in ${monthLabel}. This can happen if your balance moved during the month or your offset was linked partway through.`;
+        } else {
+          verdictTag.textContent = '! Action needed';
+          verdictHeadline.textContent = 'Your offset may not be linked';
+          verdictSummary.innerHTML = `You may have been overcharged about <strong>${formatWholeAUD(res.estimatedOvercharge)}</strong> in ${monthLabel}. Your interest looks like it was charged on the full loan balance.`;
+        }
+
+        // Math breakdown
+        mathWithout.textContent = formatAUD(res.expectedWithoutOffset);
+        mathExpected.textContent = formatAUD(res.expectedWithOffset);
+        mathCharged.textContent = formatAUD(res.charged);
+
+        const isZeroDiff = Math.abs(res.diff) < 0.005;
+        const sign = isZeroDiff ? '' : res.diff > 0 ? '+' : '−';
+        const absDiff = formatAUD(isZeroDiff ? 0 : Math.abs(res.diff));
+        const pctStr = res.expectedWithOffset > 0
+          ? ` (${sign}${isZeroDiff ? '0.0' : Math.abs(res.pctDiff).toFixed(1)}%)`
+          : '';
+        mathDiff.textContent = `${sign}${absDiff}${pctStr}`;
+        mathDiff.className = `math-delta-${res.verdict}`;
+
+        const daysDesc = res.activeDays < res.monthInfo.cycleDays
+          ? `${res.activeDays} active days out of ${res.monthInfo.cycleDays} days in ${monthLabel}`
+          : `${res.monthInfo.cycleDays} days in ${monthLabel}`;
+        mathMeta.textContent = `Calculated using ${daysDesc} (${res.monthInfo.yearDays}-day year) and a 15% buffer (±${formatAUD(res.buffer)}).`;
+
+        // Mid-month adjuster: show on Uncertain / Alert, or while user has customised activeDays
+        const showMidMonth = res.verdict === 'uncertain' || res.verdict === 'alert' || state.activeDaysCustomised;
+        midMonthPanel.classList.toggle('visible', showMidMonth);
+        midMonthName.textContent = monthLabel;
+        activeDaysDisplay.textContent = `${res.activeDays} ${res.activeDays === 1 ? 'day' : 'days'}`;
+        daysMinusBtn.disabled = res.activeDays <= 1;
+        daysPlusBtn.disabled = res.activeDays >= res.monthInfo.cycleDays;
+        resetDaysBtn.hidden = res.activeDays === res.monthInfo.cycleDays;
+
+        // Bank-app guide inside result: show on Uncertain / Alert
+        const showBankPanel = res.verdict === 'uncertain' || res.verdict === 'alert';
+        resultBankPanel.classList.toggle('visible', showBankPanel);
+
+        // 3-step action card: show on Alert
+        const showAction = res.verdict === 'alert';
+        actionCard.classList.toggle('visible', showAction);
+        if (showAction) {
+          updateMessageTemplate(res);
+          resetCopyButton();
+        }
+
+        if (shouldFocus) {
+          verdictCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          verdictCard.focus({ preventScroll: true });
+        }
+      }
+
+      function runCheck(shouldFocus) {
+        const values = validateInputs();
+        if (!values) return;
+        state.hasChecked = true;
+        const monthInfo = getSelectedMonth();
+        const res = computeResult(values, monthInfo, state.activeDays);
+        renderResult(res, shouldFocus);
+      }
+
+      function resetCopyButton() {
+        if (state.copyTimer) {
+          clearTimeout(state.copyTimer);
+          state.copyTimer = null;
+        }
+        copyBtn.textContent = 'Copy message';
+        copyBtn.classList.remove('copied');
+      }
+
+      function showCopiedFeedback() {
+        resetCopyButton();
+        copyBtn.textContent = 'Copied ✓';
+        copyBtn.classList.add('copied');
+        copyStatus.textContent = 'Message copied to clipboard.';
+        state.copyTimer = setTimeout(() => {
+          resetCopyButton();
+          copyStatus.textContent = '';
+        }, 2500);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showCopiedFeedback();
+        } finally {
+          document.body.removeChild(ta);
+        }
+      }
+
+      // Event listeners
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        runCheck(true);
       });
-    }
-  });
 
-  calculate();
-</script>
+      tryExampleBtn.addEventListener('click', () => {
+        const monthInfo = getSelectedMonth();
+        state.activeDays = monthInfo.cycleDays;
+        state.activeDaysCustomised = false;
+
+        const exLoan = 600000;
+        const exOffset = 50000;
+        const exRate = 6.25;
+        const exCharged = (exLoan - exOffset) * (exRate / 100) * (monthInfo.cycleDays / monthInfo.yearDays);
+
+        loanInput.value = '600,000';
+        offsetInput.value = '50,000';
+        rateInput.value = '6.25';
+        chargedInput.value = exCharged.toLocaleString('en-AU', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+
+        clearAllErrors();
+        runCheck(true);
+      });
+
+      monthSelect.addEventListener('change', () => {
+        state.selectedMonthIndex = parseInt(monthSelect.value, 10) || 0;
+        const monthInfo = getSelectedMonth();
+        state.activeDays = monthInfo.cycleDays;
+        state.activeDaysCustomised = false;
+        if (state.hasChecked) {
+          runCheck(false);
+        }
+      });
+
+      daysMinusBtn.addEventListener('click', () => {
+        if (state.activeDays > 1) {
+          state.activeDays -= 1;
+          state.activeDaysCustomised = state.activeDays < getSelectedMonth().cycleDays;
+          runCheck(false);
+        }
+      });
+
+      daysPlusBtn.addEventListener('click', () => {
+        const maxDays = getSelectedMonth().cycleDays;
+        if (state.activeDays < maxDays) {
+          state.activeDays += 1;
+          state.activeDaysCustomised = state.activeDays < maxDays;
+          runCheck(false);
+        }
+      });
+
+      resetDaysBtn.addEventListener('click', () => {
+        state.activeDays = getSelectedMonth().cycleDays;
+        state.activeDaysCustomised = false;
+        runCheck(false);
+      });
+
+      failureTypeSelect.addEventListener('change', () => {
+        if (state.lastResult) {
+          updateMessageTemplate(state.lastResult);
+          resetCopyButton();
+        }
+      });
+
+      copyBtn.addEventListener('click', () => {
+        const text = templateText.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showCopiedFeedback).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      [loanInput, offsetInput, chargedInput].forEach(input => {
+        input.addEventListener('blur', () => formatInputOnBlur(input));
+      });
+
+      [loanInput, offsetInput, rateInput, chargedInput].forEach(input => {
+        input.addEventListener('input', () => {
+          const errId = input.getAttribute('aria-describedby')?.split(' ').find(id => id.endsWith('Error'));
+          if (errId) setFieldError(input, errId, '');
+        });
+      });
+
+      // Init
+      buildMonths();
+      renderBankSelectors();
+    })();
+  </script>
 </body>
 </html>
